@@ -1,0 +1,74 @@
+# All paths and hyperparameters for the rep-counting pipeline.
+# Paths are relative to the repository root.
+
+seed: 42
+
+paths:
+  csv: RecGym.csv
+  cache: data/processed/recgym.parquet
+  annotations: data/annotations/reps.csv
+  processed_dir: data/processed
+  results_dir: results
+
+data:
+  fs: 20.0                      # Hz (confirmed by the UCI dataset page)
+  group_keys: [Subject, Position, Session]
+  imu_cols: [A_x, A_y, A_z, G_x, G_y, G_z]
+  extra_cols: [C_1]
+  label_col: Workout
+  null_label: "Null"
+  min_set_seconds: 5.0
+  exclude_workouts: []          # e.g. [Riding, Running, Walking, StairClimber]
+
+inspect:
+  expected_freq_band: [0.2, 2.0]
+  freq_pass_fraction: 0.8
+  search_band: [0.1, 5.0]
+  n_example_plots: 6
+  example_plot_seconds: 60.0
+
+# ---------------------------------------------------------------- Stage 1
+signal:
+  bandpass: [0.1, 3.0]          # Hz
+  bandpass_order: 4
+  use_c1_in_pca: false
+  standardize: true             # z-score channels per recording (false: only mean-center, keep physical units)
+  harmonic_margin: null         # double the period when channels repeat this much better at 2T (null: off)
+  lowpass_harmonics: null       # low-pass PC1 at this many times the rep frequency before peak picking (null: off)
+  lowpass_order: 2
+  polarity: excursion           # excursion: PC1 sign set by its largest excursion | max_count: sign with more peaks
+  period:
+    lag_range_s: [0.4, 6.0]
+    window_s: 8.0               # minimum local-period window
+    window_periods: 3.0         # window is at least this many global periods long
+    hop_s: 0.5
+    max_lag_frac: 0.5           # ACF lags beyond this fraction of the window are too noisy
+    dominance_ratio: 0.8        # first ACF peak reaching this fraction of the highest one wins
+    fft_disagree_factor: 2.0
+    median_filter_windows: 5    # odd
+    fft_pad_factor: 4
+  peaks:
+    alpha: 0.5                  # min distance = alpha * T_local (recall-tuned)
+    beta: 0.3                   # min prominence = beta * rolling IQR
+    iqr_window_s: 8.0
+    width_rel_height: 0.5
+  auto:
+    window_s: 8.0               # README suggests 4 s; 8 s is needed to see lags up to ~4 s
+    hop_s: 0.5
+    on_thresh: 0.5              # ACF strength to switch on
+    off_thresh: 0.35            # ACF strength to switch off (hysteresis)
+    min_rms: 0.3                # standardized units; quieter windows are inactive
+    pad_s: 2.0                  # dilate active regions by this much
+    merge_gap_s: 2.0
+    min_duration_s: 5.0
+
+# ---------------------------------------------------------------- Evaluation
+eval:
+  strong_set_min_acf: 0.5       # B2 is a proxy reference only on sets at least this periodic
+
+efficiency:
+  stage1_recordings: 3          # recordings timed for the Stage-1 runtime
+
+report:
+  headline_position: wrist
+  n_worst_sets: 10

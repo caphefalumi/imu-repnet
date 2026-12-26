@@ -1,0 +1,392 @@
+{
+  "constant": 10,
+  "batch": {
+    "B2": {
+      "overrides": {},
+      "params": {
+        "bandpass": [
+          0.1,
+          3.0
+        ],
+        "bandpass_order": 4,
+        "use_c1_in_pca": false,
+        "standardize": false,
+        "harmonic_margin": null,
+        "lowpass_harmonics": 2.0,
+        "lowpass_order": 2,
+        "polarity": "max_count",
+        "period": {
+          "lag_range_s": [
+            0.4,
+            6.0
+          ],
+          "window_s": 8.0,
+          "window_periods": 3.0,
+          "hop_s": 0.5,
+          "max_lag_frac": 0.5,
+          "dominance_ratio": 0.8,
+          "fft_disagree_factor": 2.0,
+          "median_filter_windows": 5,
+          "fft_pad_factor": 4
+        },
+        "peaks": {
+          "alpha": 0.6,
+          "beta": 0.15,
+          "iqr_window_s": 8.0,
+          "width_rel_height": 0.5
+        }
+      },
+      "tune_MAE": 0.10857142857142857
+    },
+    "B4": {
+      "overrides": {},
+      "params": {
+        "lowpass_hz": 1.0,
+        "order": 2,
+        "lag_range_s": [
+          0.8,
+          6.0
+        ],
+        "distance_periods": 0.6,
+        "prominence_std": 0.3
+      },
+      "tune_MAE": 0.17857142857142858
+    },
+    "S1-v1": {
+      "overrides": {},
+      "params": {
+        "bandpass": [
+          0.1,
+          3.0
+        ],
+        "bandpass_order": 4,
+        "use_c1_in_pca": false,
+        "standardize": true,
+        "harmonic_margin": null,
+        "lowpass_harmonics": null,
+        "lowpass_order": 2,
+        "polarity": "excursion",
+        "period": {
+          "lag_range_s": [
+            0.4,
+            6.0
+          ],
+          "window_s": 8.0,
+          "window_periods": 3.0,
+          "hop_s": 0.5,
+          "max_lag_frac": 0.5,
+          "dominance_ratio": 0.8,
+          "fft_disagree_factor": 2.0,
+          "median_filter_windows": 5,
+          "fft_pad_factor": 4
+        },
+        "peaks": {
+          "alpha": 0.5,
+          "beta": 0.3,
+          "iqr_window_s": 8.0,
+          "width_rel_height": 0.5
+        },
+        "auto": {
+          "window_s": 8.0,
+          "hop_s": 0.5,
+          "on_thresh": 0.5,
+          "off_thresh": 0.35,
+          "min_rms": 0.3,
+          "pad_s": 2.0,
+          "merge_gap_s": 2.0,
+          "min_duration_s": 5.0
+        }
+      },
+      "tune_MAE": 1.17
+    },
+    "B1": {
+      "overrides": {
+        "lowpass_hz": 3.0,
+        "distance_s": 1.5,
+        "prominence_std": 1.0
+      },
+      "params": {
+        "lowpass_hz": 3.0,
+        "order": 2,
+        "distance_s": 1.5,
+        "prominence_std": 1.0
+      },
+      "tune_MAE": 1.3914285714285715
+    },
+    "B3": {
+      "overrides": {
+        "window_s": 1.0,
+        "hysteresis_std": 0.5
+      },
+      "params": {
+        "window_s": 1.0,
+        "hysteresis_std": 0.5
+      },
+      "tune_MAE": 1.4257142857142857
+    },
+    "S1-v1-tuned": {
+      "overrides": {
+        "peaks.alpha": 0.7,
+        "peaks.beta": 0.15,
+        "period.dominance_ratio": 0.8
+      },
+      "params": {
+        "bandpass": [
+          0.1,
+          3.0
+        ],
+        "bandpass_order": 4,
+        "use_c1_in_pca": false,
+        "standardize": true,
+        "harmonic_margin": null,
+        "lowpass_harmonics": null,
+        "lowpass_order": 2,
+        "polarity": "excursion",
+        "period": {
+          "lag_range_s": [
+            0.4,
+            6.0
+          ],
+          "window_s": 8.0,
+          "window_periods": 3.0,
+          "hop_s": 0.5,
+          "max_lag_frac": 0.5,
+          "dominance_ratio": 0.8,
+          "fft_disagree_factor": 2.0,
+          "median_filter_windows": 5,
+          "fft_pad_factor": 4
+        },
+        "peaks": {
+          "alpha": 0.7,
+          "beta": 0.15,
+          "iqr_window_s": 8.0,
+          "width_rel_height": 0.5
+        },
+        "auto": {
+          "window_s": 8.0,
+          "hop_s": 0.5,
+          "on_thresh": 0.5,
+          "off_thresh": 0.35,
+          "min_rms": 0.3,
+          "pad_s": 2.0,
+          "merge_gap_s": 2.0,
+          "min_duration_s": 5.0
+        }
+      },
+      "tune_MAE": 0.8957142857142857
+    },
+    "S1-v2": {
+      "overrides": {
+        "lowpass_harmonics": 2.0,
+        "peaks.alpha": 0.6,
+        "peaks.beta": 0.1,
+        "period.dominance_ratio": 0.8
+      },
+      "params": {
+        "bandpass": [
+          0.1,
+          3.0
+        ],
+        "bandpass_order": 4,
+        "use_c1_in_pca": false,
+        "standardize": false,
+        "harmonic_margin": null,
+        "lowpass_harmonics": 2.0,
+        "lowpass_order": 2,
+        "polarity": "max_count",
+        "period": {
+          "lag_range_s": [
+            0.4,
+            6.0
+          ],
+          "window_s": 8.0,
+          "window_periods": 3.0,
+          "hop_s": 0.5,
+          "max_lag_frac": 0.5,
+          "dominance_ratio": 0.8,
+          "fft_disagree_factor": 2.0,
+          "median_filter_windows": 5,
+          "fft_pad_factor": 4
+        },
+        "peaks": {
+          "alpha": 0.6,
+          "beta": 0.1,
+          "iqr_window_s": 8.0,
+          "width_rel_height": 0.5
+        }
+      },
+      "tune_MAE": 0.15428571428571428
+    },
+    "S1-v2-TSM": {
+      "overrides": {
+        "lowpass_harmonics": 2.0,
+        "peaks.alpha": 0.6,
+        "peaks.beta": 0.1,
+        "period.dominance_ratio": 0.7
+      },
+      "params": {
+        "bandpass": [
+          0.1,
+          3.0
+        ],
+        "bandpass_order": 4,
+        "use_c1_in_pca": false,
+        "standardize": false,
+        "harmonic_margin": null,
+        "lowpass_harmonics": 2.0,
+        "lowpass_order": 2,
+        "polarity": "max_count",
+        "period": {
+          "lag_range_s": [
+            0.4,
+            6.0
+          ],
+          "window_s": 8.0,
+          "window_periods": 3.0,
+          "hop_s": 0.5,
+          "max_lag_frac": 0.5,
+          "dominance_ratio": 0.7,
+          "fft_disagree_factor": 2.0,
+          "median_filter_windows": 5,
+          "fft_pad_factor": 4,
+          "method": "tsm",
+          "tsm": {
+            "fs": 20.0,
+            "embed_s": 0.5,
+            "kernel_quantile": 0.25
+          }
+        },
+        "peaks": {
+          "alpha": 0.6,
+          "beta": 0.1,
+          "iqr_window_s": 8.0,
+          "width_rel_height": 0.5
+        }
+      },
+      "tune_MAE": 0.24571428571428572
+    }
+  },
+  "repnet": {
+    "repnet": {
+      "seeds": {
+        "42": {
+          "val_MAE": 0.13157894736842105,
+          "val_Exact": 0.881578947368421,
+          "theta": 0.0,
+          "offset": 0.6,
+          "val_score": 0.44515444672089677
+        },
+        "43": {
+          "val_MAE": 0.1118421052631579,
+          "val_Exact": 0.9013157894736842,
+          "theta": 0.0,
+          "offset": 0.7,
+          "val_score": 0.39527384663718723
+        },
+        "44": {
+          "val_MAE": 0.19078947368421054,
+          "val_Exact": 0.875,
+          "theta": 0.0,
+          "offset": 0.7,
+          "val_score": 0.4904256953978914
+        }
+      },
+      "best_seed": 43
+    },
+    "no_tsm": {
+      "seeds": {
+        "42": {
+          "val_MAE": 0.17105263157894737,
+          "val_Exact": 0.9013157894736842,
+          "theta": 0.0,
+          "offset": 0.5,
+          "val_score": 0.46177032289885106
+        },
+        "43": {
+          "val_MAE": 0.29605263157894735,
+          "val_Exact": 0.868421052631579,
+          "theta": 0.0,
+          "offset": 0.6,
+          "val_score": 0.6407715610189204
+        },
+        "44": {
+          "val_MAE": 0.20394736842105263,
+          "val_Exact": 0.8618421052631579,
+          "theta": 0.0,
+          "offset": 0.7,
+          "val_score": 0.5636096721254262
+        }
+      },
+      "best_seed": 42
+    },
+    "no_synth": {
+      "seeds": {
+        "42": {
+          "val_MAE": 0.11842105263157894,
+          "val_Exact": 0.9407894736842105,
+          "theta": 0.0,
+          "offset": 0.7,
+          "val_score": 0.39708695438223285
+        },
+        "43": {
+          "val_MAE": 0.09868421052631579,
+          "val_Exact": 0.9276315789473685,
+          "theta": 0.0,
+          "offset": 0.6,
+          "val_score": 0.3725398383595443
+        },
+        "44": {
+          "val_MAE": 0.14473684210526316,
+          "val_Exact": 0.8947368421052632,
+          "theta": 0.0,
+          "offset": 0.7,
+          "val_score": 0.4291408779778669
+        }
+      },
+      "best_seed": 43
+    }
+  },
+  "hybrid": {
+    "42": {
+      "overrides": {
+        "peaks.alpha": 0.7,
+        "peaks.beta": 0.1
+      },
+      "val_MAE": 0.15789473684210525,
+      "val_Exact": 0.868421052631579
+    },
+    "43": {
+      "overrides": {
+        "peaks.alpha": 0.7,
+        "peaks.beta": 0.1
+      },
+      "val_MAE": 0.17105263157894737,
+      "val_Exact": 0.8552631578947368
+    },
+    "44": {
+      "overrides": {
+        "peaks.alpha": 0.7,
+        "peaks.beta": 0.1
+      },
+      "val_MAE": 0.17763157894736842,
+      "val_Exact": 0.8618421052631579
+    }
+  },
+  "proposed": "RepNet",
+  "gate": {
+    "on_thresh": 0.6,
+    "min_rms": 0.3,
+    "backfill_s": 4.0,
+    "tail_s": 2.0,
+    "objective": 3.330165488832437,
+    "fa_per_min": 1.377308345975294
+  },
+  "repnet_gate": {
+    "on_thresh": 0.8,
+    "backfill_s": 4.0,
+    "tail_s": 1.0,
+    "objective": 0.45373533760836615,
+    "fa_per_min": 0.1313669165557346
+  },
+  "train_run": "repnet-v1"
+}

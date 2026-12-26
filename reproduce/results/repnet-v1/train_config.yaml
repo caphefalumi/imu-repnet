@@ -1,0 +1,360 @@
+seed: 42
+paths:
+  root: data/mm-fit
+  results_dir: results
+  stage1_v1_config: configs/default.yaml
+  base_config: configs/mmfit.yaml
+data:
+  fs: 100.0
+  devices:
+  - sw_l
+  - sw_r
+  min_set_seconds: 1.0
+  other_hand_exercises:
+  - bicep_curls
+  splits:
+    train:
+    - w01
+    - w02
+    - w03
+    - w04
+    - w06
+    - w07
+    - w08
+    - w16
+    - w17
+    - w18
+    val:
+    - w14
+    - w15
+    - w19
+    test:
+    - w00
+    - w05
+    - w12
+    - w13
+    - w20
+    unseen:
+    - w09
+    - w10
+    - w11
+  tune_splits:
+  - train
+  - val
+signal:
+  bandpass:
+  - 0.1
+  - 3.0
+  bandpass_order: 4
+  use_c1_in_pca: false
+  standardize: false
+  harmonic_margin: null
+  lowpass_harmonics: 2.0
+  lowpass_order: 2
+  polarity: max_count
+  period:
+    lag_range_s:
+    - 0.4
+    - 6.0
+    window_s: 8.0
+    window_periods: 3.0
+    hop_s: 0.5
+    max_lag_frac: 0.5
+    dominance_ratio: 0.8
+    fft_disagree_factor: 2.0
+    median_filter_windows: 5
+    fft_pad_factor: 4
+  peaks:
+    alpha: 0.6
+    beta: 0.15
+    iqr_window_s: 8.0
+    width_rel_height: 0.5
+methods:
+  B1:
+    lowpass_hz: 3.0
+    order: 2
+    distance_s: 0.5
+    prominence_std: 0.3
+  B3:
+    window_s: 0.5
+    hysteresis_std: 0.1
+  B4:
+    lowpass_hz: 1.0
+    order: 2
+    lag_range_s:
+    - 0.8
+    - 6.0
+    distance_periods: 0.6
+    prominence_std: 0.3
+tuning:
+  grids:
+    B1:
+      lowpass_hz:
+      - 1.0
+      - 2.0
+      - 3.0
+      - 5.0
+      distance_s:
+      - 0.3
+      - 0.6
+      - 1.0
+      - 1.5
+      prominence_std:
+      - 0.1
+      - 0.3
+      - 0.5
+      - 1.0
+    B3:
+      window_s:
+      - 0.25
+      - 0.5
+      - 1.0
+      - 1.5
+      hysteresis_std:
+      - 0.0
+      - 0.1
+      - 0.25
+      - 0.5
+      - 1.0
+    S1-v1-tuned:
+      peaks.alpha:
+      - 0.5
+      - 0.6
+      - 0.7
+      peaks.beta:
+      - 0.1
+      - 0.15
+      - 0.2
+      - 0.3
+      period.dominance_ratio:
+      - 0.7
+      - 0.8
+    S1-v2:
+      lowpass_harmonics:
+      - 1.5
+      - 2.0
+      - 2.5
+      - 3.0
+      peaks.alpha:
+      - 0.5
+      - 0.6
+      - 0.7
+      peaks.beta:
+      - 0.1
+      - 0.15
+      - 0.2
+      - 0.3
+      period.dominance_ratio:
+      - 0.7
+      - 0.8
+ablations:
+  without adaptive low-pass:
+    lowpass_harmonics: null
+  without max-count polarity:
+    polarity: excursion
+  with z-scored channels (v1 preprocessing):
+    standardize: true
+  with v1 peak parameters (alpha 0.5, beta 0.3):
+    peaks.alpha: 0.5
+    peaks.beta: 0.3
+  with harmonic check, margin 0.2 (not selected):
+    harmonic_margin: 0.2
+alternation:
+  devices:
+  - sw_l
+  - sw_r
+  envelope_lowpass_hz: 1.5
+  order: 2
+  max_lag_s: 1.5
+  offset_flag_s: 0.2
+report:
+  headline_split: test
+  extra_splits:
+  - unseen
+  example_device: sw_l
+  n_worst_sets: 8
+  n_bootstrap: 1000
+repnet:
+  input_fs: 20.0
+  window_samples: 256
+  samples_per_token: 2
+  scale_floor:
+    acc: 0.2
+    gyr: 0.05
+  model:
+    channels:
+    - 32
+    - 64
+    - 64
+    kernel: 7
+    embed_dim: 64
+    temperature: 1.0
+    tsm_conv_channels: 32
+    tsm_row_channels: 8
+    d_model: 128
+    n_head: 4
+    n_layers: 2
+    ff_dim: 256
+    dropout: 0.1
+    n_period_bins: 32
+    period_range_s:
+    - 0.4
+    - 6.4
+    period_label_sigma_bins: 1.0
+  train:
+    variants:
+      repnet:
+        use_tsm: true
+        synthetic_frac: 0.3
+      no_tsm:
+        use_tsm: false
+        synthetic_frac: 0.3
+      no_synth:
+        use_tsm: true
+        synthetic_frac: 0.0
+    seeds:
+    - 42
+    - 43
+    - 44
+    epochs: 40
+    steps_per_epoch: 100
+    batch_size: 64
+    lr: 0.001
+    weight_decay: 0.0001
+    grad_clip: 1.0
+    patience: 40
+    loss_weights:
+      period: 1.0
+      periodicity: 1.0
+      count: 0.5
+    rest_frac: 0.2
+    pad_prob: 0.5
+    min_context_s: 1.0
+    pad_jitter_s: 0.5
+    tail_s: 0.5
+    augment:
+      time_warp:
+      - 0.7
+      - 1.4
+      rotate: true
+      amplitude:
+      - 0.7
+      - 1.3
+      noise_std: 0.02
+    synthetic:
+      reps:
+      - 2
+      - 30
+      tempo:
+      - 0.6
+      - 1.6
+      jitter: 0.15
+      rest_s:
+      - 0.0
+      - 8.0
+      loop_one_prob: 0.5
+    val_hop_s: 0.5
+    val_fractions:
+    - 0.25
+    - 0.5
+    - 0.75
+  post:
+    theta:
+    - 0.0
+    - 0.3
+    - 0.5
+    offset:
+    - 0.3
+    - 0.4
+    - 0.5
+    - 0.6
+    - 0.7
+    hybrid_grid:
+      peaks.alpha:
+      - 0.5
+      - 0.6
+      - 0.7
+      peaks.beta:
+      - 0.1
+      - 0.15
+      - 0.2
+      - 0.3
+stream:
+  offline_run: mmfit-stage1v2
+  hop_s: 0.5
+  min_buffer_s: 1.0
+  checkpoints:
+  - 0.25
+  - 0.5
+  - 0.75
+  n_profile_sets: 30
+  gate:
+    fs: 20.0
+    window_s: 8.0
+    hop_s: 0.5
+    merge_gap_s: 2.0
+    min_duration_s: 5.0
+    bandpass:
+    - 0.1
+    - 3.0
+    bandpass_order: 4
+    grid:
+      on_thresh:
+      - 0.4
+      - 0.5
+      - 0.6
+      min_rms:
+      - 0.05
+      - 0.15
+      - 0.3
+      backfill_s:
+      - 4.0
+      - 6.0
+      - 8.0
+      tail_s:
+      - 0.0
+      - 2.0
+    off_margin: 0.15
+    fa_weight: 1.0
+  repnet_gate:
+    gate_tokens: 20
+    merge_gap_s: 2.0
+    min_duration_s: 5.0
+    grid:
+      on_thresh:
+      - 0.5
+      - 0.6
+      - 0.7
+      - 0.8
+      backfill_s:
+      - 0.0
+      - 2.0
+      - 4.0
+      tail_s:
+      - 0.0
+      - 1.0
+      - 2.0
+    off_margin: 0.2
+tuning_extra:
+  S1-v2-TSM:
+    lowpass_harmonics:
+    - 1.5
+    - 2.0
+    - 2.5
+    - 3.0
+    peaks.alpha:
+    - 0.5
+    - 0.6
+    - 0.7
+    peaks.beta:
+    - 0.1
+    - 0.15
+    - 0.2
+    - 0.3
+    period.dominance_ratio:
+    - 0.7
+    - 0.8
+tsm_period:
+  fs: 20.0
+  embed_s: 0.5
+  kernel_quantile: 0.25

@@ -1,0 +1,148 @@
+{
+  "model": {
+    "file": "imu_repnet.onnx",
+    "sha256": "fe8f1f0913f969f3e304e1ce3e00ca266e6c8234e385f4f22b07cd04fff1f35b",
+    "opset": 17,
+    "checkpoint": "results/repnet-v1/models/repnet-seed43.pt",
+    "variant": "repnet",
+    "seed": 43,
+    "n_params": 585994,
+    "ops": [
+      "Add",
+      "Clip",
+      "Conv",
+      "Div",
+      "Gather",
+      "Gemm",
+      "InstanceNormalization",
+      "LayerNormalization",
+      "MatMul",
+      "Mul",
+      "Neg",
+      "ReduceSum",
+      "Relu",
+      "Reshape",
+      "Sigmoid",
+      "Softmax",
+      "Squeeze",
+      "Sub",
+      "Transpose",
+      "Unsqueeze"
+    ],
+    "n_nodes": 161,
+    "val_mae_reps": 0.1118421052631579
+  },
+  "input": {
+    "name": "imu_window",
+    "shape": [
+      1,
+      6,
+      256
+    ],
+    "dtype": "float32",
+    "channel_order": [
+      "acc_x",
+      "acc_y",
+      "acc_z",
+      "gyr_x",
+      "gyr_y",
+      "gyr_z"
+    ],
+    "units": {
+      "acc": "m/s^2 (gravity included)",
+      "gyr": "rad/s"
+    }
+  },
+  "outputs": {
+    "periodicity": {
+      "shape": [
+        1,
+        128
+      ],
+      "meaning": "P(token is inside a set), 0..1"
+    },
+    "rate": {
+      "shape": [
+        1,
+        128
+      ],
+      "meaning": "expected reps per second E[1/T] of each token"
+    },
+    "period_probs": {
+      "shape": [
+        1,
+        128,
+        32
+      ],
+      "meaning": "softmax over period_bins_s for each token"
+    }
+  },
+  "preprocessing": {
+    "raw_fs_hz": 100.0,
+    "input_fs_hz": 20.0,
+    "block_average": 5,
+    "window_samples": 256,
+    "samples_per_token": 2,
+    "token_seconds": 0.1,
+    "scale_floor": {
+      "acc": 0.2,
+      "gyr": 0.05
+    }
+  },
+  "postprocessing": {
+    "theta": 0.0,
+    "offset": 0.7,
+    "hop_seconds": 0.5,
+    "period_bins_s": [
+      0.4,
+      0.437424,
+      0.478349,
+      0.523104,
+      0.572045,
+      0.625566,
+      0.684094,
+      0.748097,
+      0.818089,
+      0.894629,
+      0.978331,
+      1.069864,
+      1.16996,
+      1.279421,
+      1.399124,
+      1.530026,
+      1.673175,
+      1.829717,
+      2.000905,
+      2.188109,
+      2.392829,
+      2.616701,
+      2.86152,
+      3.129243,
+      3.422015,
+      3.742178,
+      4.092296,
+      4.475171,
+      4.893868,
+      5.351738,
+      5.852446,
+      6.4
+    ],
+    "gate": {
+      "tokens": 20,
+      "on_thresh": 0.8,
+      "backfill_s": 4.0,
+      "tail_s": 1.0,
+      "off_margin": 0.2,
+      "merge_gap_s": 2.0,
+      "min_duration_s": 5.0
+    }
+  },
+  "check": {
+    "windows": 230,
+    "max_abs_diff_vs_torch": {
+      "periodicity": 3.933906555175781e-06,
+      "rate": 2.2649765014648438e-06,
+      "period_probs": 1.3709068298339844e-06
+    }
+  }
+}

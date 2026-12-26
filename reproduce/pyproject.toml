@@ -1,0 +1,34 @@
+[project]
+name = "repcount"
+version = "0.1.0"
+description = "IMU repetition counter: exercise-agnostic adaptive signal processing"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "pyarrow",
+    "matplotlib",
+    "plotly",
+    "pyyaml",
+    "tqdm",
+    "tabulate",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+ml = ["torch>=2.3"]
+export = ["torch>=2.3", "onnx", "onnxruntime", "onnxscript"]   # scripts/export_onnx.py, deploy/reference_counter.py
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

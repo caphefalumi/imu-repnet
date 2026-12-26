@@ -1,0 +1,119 @@
+# IMU-RepNet training and the real-time streaming benchmark
+# (scripts/train_repnet.py, scripts/streaming_benchmark.py). Paths are relative to the repository root.
+# Data splits, Stage 1 settings, baselines and their grids come from `paths.base_config`.
+
+seed: 42
+
+paths:
+  base_config: configs/mmfit.yaml
+  results_dir: results
+
+repnet:
+  # ------------------------------------------------------------ input
+  input_fs: 20.0                # Hz; 100 Hz streams are block-averaged by 5
+  window_samples: 256           # 12.8 s
+  samples_per_token: 2          # tokens at 10 Hz
+  scale_floor: {acc: 0.2, gyr: 0.05}  # m/s^2, rad/s: window std is floored here
+
+  # ------------------------------------------------------------ model
+  model:
+    channels: [32, 64, 64]      # encoder residual stages
+    kernel: 7
+    embed_dim: 64
+    temperature: 1.0            # initial self-similarity temperature (learned)
+    tsm_conv_channels: 32
+    tsm_row_channels: 8
+    d_model: 128
+    n_head: 4
+    n_layers: 2
+    ff_dim: 256
+    dropout: 0.1
+    n_period_bins: 32
+    period_range_s: [0.4, 6.4]
+    period_label_sigma_bins: 1.0
+
+  # ------------------------------------------------------------ training
+  train:
+    variants:
+      repnet: {use_tsm: true, synthetic_frac: 0.3}
+      no_tsm: {use_tsm: false, synthetic_frac: 0.3}
+      no_synth: {use_tsm: true, synthetic_frac: 0.0}
+    seeds: [42, 43, 44]
+    epochs: 40
+    steps_per_epoch: 100
+    batch_size: 64
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+    grad_clip: 1.0
+    patience: 40                # epochs without a better val score: no early stop, the LR schedule runs its course
+    loss_weights: {period: 1.0, periodicity: 1.0, count: 0.5}
+    rest_frac: 0.2              # share of windows that end anywhere in the session
+    pad_prob: 0.5               # share of in-set windows cut off at the set start, as a gated stream is
+    min_context_s: 1.0
+    pad_jitter_s: 0.5
+    tail_s: 0.5                 # windows may end this far after the labelled set end
+    augment:
+      time_warp: [0.7, 1.4]
+      rotate: true
+      amplitude: [0.7, 1.3]
+      noise_std: 0.02
+    synthetic:
+      reps: [2, 30]
+      tempo: [0.6, 1.6]
+      jitter: 0.15
+      rest_s: [0.0, 8.0]
+      loop_one_prob: 0.5        # loop a single rep; otherwise shuffle the set's reps
+    val_hop_s: 0.5
+    val_fractions: [0.25, 0.5, 0.75]  # running-count fractions in the checkpoint score
+
+  # ------------------------------------------------------------ post-processing grids, chosen on val only
+  post:
+    theta: [0.0, 0.3, 0.5]      # tokens with periodicity below this count as zero
+    offset: [0.3, 0.4, 0.5, 0.6, 0.7]   # count = floor(sum + offset)
+    hybrid_grid:                # IMU-RepNet+S1: Stage 1 peak rule on the learned period
+      peaks.alpha: [0.5, 0.6, 0.7]
+      peaks.beta: [0.1, 0.15, 0.2, 0.3]
+
+stream:
+  offline_run: mmfit-stage1v2  # results/<run>/per_set.csv, for the offline vs streaming table
+  hop_s: 0.5
+  min_buffer_s: 1.0             # batch methods emit 0 until this much has arrived
+  checkpoints: [0.25, 0.5, 0.75]  # running-count evaluation, as fractions of the set
+  n_profile_sets: 30            # sets replayed single-process to measure per-hop compute time
+  gate:                         # continuous protocol, ACF gate of the signal-processing methods
+    fs: 20.0
+    window_s: 8.0
+    hop_s: 0.5
+    merge_gap_s: 2.0
+    min_duration_s: 5.0
+    bandpass: [0.1, 3.0]
+    bandpass_order: 4
+    grid:
+      on_thresh: [0.4, 0.5, 0.6]
+      min_rms: [0.05, 0.15, 0.3]
+      backfill_s: [4.0, 6.0, 8.0]
+      tail_s: [0.0, 2.0]
+    off_margin: 0.15            # off threshold = on threshold - this
+    fa_weight: 1.0              # tuning objective: same-hand MAE + fa_weight * false-alarm reps per rest minute
+  repnet_gate:                  # continuous protocol, periodicity gate of IMU-RepNet
+    gate_tokens: 20             # 2 s of the newest tokens
+    merge_gap_s: 2.0
+    min_duration_s: 5.0
+    grid:
+      on_thresh: [0.5, 0.6, 0.7, 0.8]
+      backfill_s: [0.0, 2.0, 4.0]
+      tail_s: [0.0, 1.0, 2.0]
+    off_margin: 0.2
+
+# Grid search under streaming conditions, on top of the base config's grids.
+tuning_extra:
+  S1-v2-TSM:
+    lowpass_harmonics: [1.5, 2.0, 2.5, 3.0]
+    peaks.alpha: [0.5, 0.6, 0.7]
+    peaks.beta: [0.1, 0.15, 0.2, 0.3]
+    period.dominance_ratio: [0.7, 0.8]
+
+tsm_period:                     # signal.period.tsm of S1-v2-TSM
+  fs: 20.0
+  embed_s: 0.5
+  kernel_quantile: 0.25

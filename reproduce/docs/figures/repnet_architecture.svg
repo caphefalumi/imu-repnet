@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1300" viewBox="0 0 1000 1300">
+  <title>IMU-RepNet architecture: from a 6-axis IMU window to a rep count</title>
+  <style>
+    .title { font: 700 19px Helvetica, Arial, sans-serif; fill: #1a202c; }
+    .sub { font: 12px Helvetica, Arial, sans-serif; fill: #4a5568; }
+    .group { font: 700 11px Helvetica, Arial, sans-serif; fill: #718096; letter-spacing: 0.08em; }
+    .bt { font: 700 14px Helvetica, Arial, sans-serif; fill: #1a202c; }
+    .tag { font: 700 10px Helvetica, Arial, sans-serif; fill: #c05621; letter-spacing: 0.05em; }
+    .tx { font: 12px Helvetica, Arial, sans-serif; fill: #2d3748; }
+    .sm { font: 11px Helvetica, Arial, sans-serif; fill: #4a5568; }
+    .sb { font-size: 8.5px; }
+    .code { font: 11px Menlo, Consolas, monospace; fill: #718096; }
+    .shape { font: 700 11px Menlo, Consolas, monospace; fill: #2b6cb0; }
+    .num { font: 11.5px Menlo, Consolas, monospace; fill: #2d3748; }
+    .box { fill: #f7fafc; stroke: #a0aec0; stroke-width: 1.2; }
+    .new { fill: #fffaf0; stroke: #dd6b20; stroke-width: 2; }
+    .side { fill: #ffffff; stroke: #cbd5e0; stroke-width: 1.2; }
+    .grp { fill: none; stroke: #cbd5e0; stroke-width: 1; stroke-dasharray: 5 4; }
+    .ln { stroke: #4a5568; stroke-width: 1.6; fill: none; }
+    .ar { stroke: #4a5568; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    .alt { stroke: #a0aec0; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; marker-end: url(#arrow-alt); }
+    .loss { stroke: #c05621; stroke-width: 1.3; fill: none; stroke-dasharray: 4 3; marker-end: url(#arrow-loss); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+    <marker id="arrow-alt" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a0aec0"/>
+    </marker>
+    <marker id="arrow-loss" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c05621"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="1300" fill="#ffffff"/>
+
+  <text class="title" x="24" y="36">IMU-RepNet: per-token period prediction through a self-similarity bottleneck</text>
+  <text class="sub" x="24" y="58">RepNet (Dwibedi et al., CVPR 2020) adapted to one wrist IMU. Blue: tensor shape (B = batch). Orange: the TSM bottleneck.</text>
+  <text class="sub" x="24" y="76">Sizes from configs/repnet.yaml; code in src/repcount/repnet/model.py. Parameter counts measured on results/repnet-v1 checkpoints.</text>
+
+  <!-- ============================================================ main column -->
+  <text class="group" x="40" y="106">INPUT  ·  infer.build_window, data.normalize_window</text>
+  <rect class="box" x="40" y="114" width="540" height="80" rx="6"/>
+  <text class="bt" x="54" y="136">Window of the newest 256 samples (12.8 s)</text>
+  <text class="shape" x="566" y="136" text-anchor="end">(B, 6, 256)</text>
+  <text class="tx" x="54" y="155">acc xyz + gyro xyz at 100 Hz, block-averaged ×5 → 20 Hz</text>
+  <text class="tx" x="54" y="171">centered; acc and gyro each divided by their window std (floors 0.2, 0.05)</text>
+  <text class="tx" x="54" y="187">left-padded with exact zeros when less than 12.8 s has arrived</text>
+
+  <line class="ar" x1="310" y1="194" x2="310" y2="216"/>
+
+  <rect class="grp" x="30" y="218" width="560" height="306" rx="8"/>
+  <text class="group" x="40" y="236">ENCODER1D  ·  1-D residual CNN, GroupNorm(8), ReLU  ·  166,560 params</text>
+
+  <rect class="box" x="40" y="244" width="540" height="40" rx="6"/>
+  <text class="bt" x="54" y="268">Stem: Conv1d 6→32, k7</text>
+  <text class="code" x="232" y="268">+ GN + ReLU</text>
+  <text class="shape" x="566" y="268" text-anchor="end">(B, 32, 256)</text>
+  <line class="ar" x1="310" y1="284" x2="310" y2="296"/>
+
+  <rect class="box" x="40" y="296" width="540" height="56" rx="6"/>
+  <text class="bt" x="54" y="318">ResBlock 32→64, k7, stride 2</text>
+  <text class="shape" x="566" y="318" text-anchor="end">(B, 64, 128)</text>
+  <text class="tx" x="54" y="337">2 convs + GN, skip = 1×1 conv stride 2. Halves time: 1 token = 2 samples = 100 ms</text>
+  <line class="ar" x1="310" y1="352" x2="310" y2="364"/>
+
+  <rect class="box" x="40" y="364" width="540" height="40" rx="6"/>
+  <text class="bt" x="54" y="388">ResBlock 64→64, k7, dilation 2</text>
+  <text class="code" x="300" y="388">identity skip</text>
+  <text class="shape" x="566" y="388" text-anchor="end">(B, 64, 128)</text>
+  <line class="ar" x1="310" y1="404" x2="310" y2="416"/>
+
+  <rect class="box" x="40" y="416" width="540" height="40" rx="6"/>
+  <text class="bt" x="54" y="440">ResBlock 64→64, k7, dilation 4</text>
+  <text class="code" x="300" y="440">identity skip</text>
+  <text class="shape" x="566" y="440" text-anchor="end">(B, 64, 128)</text>
+  <line class="ar" x1="310" y1="456" x2="310" y2="468"/>
+
+  <rect class="box" x="40" y="468" width="540" height="46" rx="6"/>
+  <text class="bt" x="54" y="488">Conv1d 1×1 64→64, transpose → embeddings e</text>
+  <text class="shape" x="566" y="488" text-anchor="end">(B, 128, 64)</text>
+  <text class="sm" x="54" y="506">receptive field ≈ 169 input samples ≈ 8.5 s: enough to see one to several reps</text>
+
+  <line class="ar" x1="310" y1="524" x2="310" y2="546"/>
+
+  <rect class="new" x="40" y="548" width="540" height="96" rx="6"/>
+  <text class="tag" x="54" y="566">BOTTLENECK</text>
+  <text class="bt" x="54" y="584">Temporal self-similarity matrix S</text>
+  <text class="shape" x="566" y="584" text-anchor="end">(B, 128, 128)</text>
+  <text class="tx" x="54" y="603">d<tspan class="sb" baseline-shift="sub">ij</tspan> = ‖e<tspan class="sb" baseline-shift="sub">i</tspan> − e<tspan class="sb" baseline-shift="sub">j</tspan>‖² / D,   S<tspan class="sb" baseline-shift="sub">ij</tspan> = 128 · softmax<tspan class="sb" baseline-shift="sub">j</tspan>(−d<tspan class="sb" baseline-shift="sub">ij</tspan> / τ),   τ learned (1 param; 0.89 trained)</text>
+  <text class="tx" x="54" y="620">Everything after this sees only how tokens resemble each other, not the motion itself,</text>
+  <text class="tx" x="54" y="636">so it learns what repetition looks like rather than what one exercise looks like.</text>
+
+  <line class="ar" x1="310" y1="644" x2="310" y2="664"/>
+
+  <rect class="box" x="40" y="666" width="540" height="62" rx="6"/>
+  <text class="bt" x="54" y="688">TSM conv: Conv2d 1→32, 3×3, ReLU → Conv2d 32→8, 3×3, ReLU</text>
+  <text class="shape" x="566" y="706" text-anchor="end">(B, 8, 128, 128)</text>
+  <text class="tx" x="54" y="706">local stripe detectors on S  ·  2,632 params</text>
+  <text class="tx" x="54" y="722">then row i of all 8 maps is flattened → one 1,024-d vector per token</text>
+
+  <line class="ar" x1="310" y1="728" x2="310" y2="748"/>
+
+  <rect class="box" x="40" y="750" width="540" height="50" rx="6"/>
+  <text class="bt" x="54" y="771">to_token: Linear 1024→128, + learned positional embedding</text>
+  <text class="shape" x="566" y="790" text-anchor="end">(B, 128, 128)</text>
+  <text class="tx" x="54" y="790">131,200 + 16,384 params</text>
+
+  <!-- no_tsm ablation bypass -->
+  <path class="alt" d="M580,491 L606,491 L606,775 L582,775"/>
+  <text class="sm" transform="translate(620,640) rotate(90)" text-anchor="middle">no_tsm ablation: Linear 64→128 on e, S skipped (460,481 params)</text>
+
+  <line class="ar" x1="310" y1="800" x2="310" y2="820"/>
+
+  <rect class="box" x="40" y="822" width="540" height="66" rx="6"/>
+  <text class="bt" x="54" y="844">Transformer encoder × 2 (pre-norm)</text>
+  <text class="shape" x="566" y="844" text-anchor="end">(B, 128, 128)</text>
+  <text class="tx" x="54" y="863">d_model 128, 4 heads, FF 256, dropout 0.1  ·  264,960 params</text>
+  <text class="tx" x="54" y="880">attention over all 128 tokens of the window (bidirectional within it)</text>
+
+  <path class="ar" d="M310,888 L310,900 L171,900 L171,914"/>
+  <path class="ar" d="M310,900 L449,900 L449,914"/>
+
+  <rect class="box" x="40" y="916" width="262" height="92" rx="6"/>
+  <text class="bt" x="54" y="938">Periodicity head</text>
+  <text class="shape" x="288" y="938" text-anchor="end">(B, 128)</text>
+  <text class="tx" x="54" y="958">Linear 128→1, sigmoid</text>
+  <text class="tx" x="54" y="976">p<tspan class="sb" baseline-shift="sub">t</tspan> = P(token t is inside a set)</text>
+  <text class="sm" x="54" y="996">129 params</text>
+
+  <rect class="box" x="318" y="916" width="262" height="92" rx="6"/>
+  <text class="bt" x="332" y="938">Period head</text>
+  <text class="shape" x="566" y="938" text-anchor="end">(B, 128, 32)</text>
+  <text class="tx" x="332" y="958">Linear 128→32, softmax over 32</text>
+  <text class="tx" x="332" y="974">log-spaced period bins 0.4–6.4 s</text>
+  <text class="tx" x="332" y="992">rate<tspan class="sb" baseline-shift="sub">t</tspan> = Σ<tspan class="sb" baseline-shift="sub">k</tspan> q<tspan class="sb" baseline-shift="sub">tk</tspan> / T<tspan class="sb" baseline-shift="sub">k</tspan> = E[1/T] (reps/s)</text>
+
+  <path class="ar" d="M171,1008 L171,1022 L310,1022 L310,1036"/>
+  <path class="ln" d="M449,1008 L449,1022 L310,1022"/>
+
+  <rect class="box" x="40" y="1038" width="540" height="64" rx="6"/>
+  <text class="bt" x="54" y="1060">Rep density and count</text>
+  <text class="shape" x="566" y="1060" text-anchor="end">(B, 128) → (B,)</text>
+  <text class="tx" x="54" y="1079">density<tspan class="sb" baseline-shift="sub">t</tspan> = p<tspan class="sb" baseline-shift="sub">t</tspan> · rate<tspan class="sb" baseline-shift="sub">t</tspan>  (reps per second)</text>
+  <text class="tx" x="54" y="1095">count in window = Σ<tspan class="sb" baseline-shift="sub">t</tspan> density<tspan class="sb" baseline-shift="sub">t</tspan> · 0.1 s;  integrating density over time counts reps</text>
+
+  <line class="ar" x1="310" y1="1102" x2="310" y2="1124"/>
+
+  <text class="group" x="40" y="1140">STREAMING INFERENCE  ·  infer.RepNetStreamer, TokenAggregator</text>
+  <rect class="box" x="40" y="1148" width="540" height="124" rx="6"/>
+  <text class="tx" x="54" y="1170">Each time a new token arrives (≤ every 0.5 s hop), run one window ending at the</text>
+  <text class="tx" x="54" y="1186">newest sample; only samples already delivered are used (causal).</text>
+  <text class="tx" x="54" y="1206">Per-token p<tspan class="sb" baseline-shift="sub">t</tspan> and rate<tspan class="sb" baseline-shift="sub">t</tspan> are averaged over every window that covered token t.</text>
+  <text class="tx" x="54" y="1226">count = ⌊ Σ p<tspan class="sb" baseline-shift="sub">t</tspan> · rate<tspan class="sb" baseline-shift="sub">t</tspan> · Δt + offset ⌋ over tokens with p<tspan class="sb" baseline-shift="sub">t</tspan> ≥ θ; θ, offset tuned on val</text>
+  <text class="tx" x="54" y="1246">IMU-RepNet+S1 variant: feed the learned period 1/rate<tspan class="sb" baseline-shift="sub">t</tspan> into the Stage 1 peak</text>
+  <text class="tx" x="54" y="1262">detector instead of its ACF period, and count peaks.</text>
+
+  <!-- ============================================================ right column -->
+  <text class="group" x="640" y="106">TRAINING TARGETS  ·  labels.py, data.py</text>
+  <rect class="side" x="640" y="114" width="336" height="128" rx="6"/>
+  <text class="tx" x="654" y="136">MM-Fit gives one count per set. Per-sample</text>
+  <text class="tx" x="654" y="152">density is built from it:</text>
+  <text class="tx" x="654" y="172">• Stage 1 v2 finds exactly that many peaks →</text>
+  <text class="tx" x="666" y="188">local tempo from the peak intervals</text>
+  <text class="tx" x="654" y="206">• otherwise → uniform pacing</text>
+  <text class="tx" x="654" y="226">rescaled to integrate to the label; 0 outside sets</text>
+
+  <text class="group" x="640" y="270">TRAINING WINDOWS  ·  data.WindowSampler</text>
+  <rect class="side" x="640" y="278" width="336" height="212" rx="6"/>
+  <text class="tx" x="654" y="300">Per batch of 64 windows:</text>
+  <text class="tx" x="654" y="320">• 30 % synthetic: one rep looped, or a set's</text>
+  <text class="tx" x="666" y="336">reps shuffled, 2–30 reps, tempo ×0.6–1.6,</text>
+  <text class="tx" x="666" y="352">0–8 s of real rest around them</text>
+  <text class="tx" x="654" y="372">• 20 % ending anywhere in a session (rest)</text>
+  <text class="tx" x="654" y="392">• 50 % ending inside a set; half of these cut</text>
+  <text class="tx" x="666" y="408">at the set start, as a gated stream would be</text>
+  <text class="tx" x="654" y="430">Augment: time warp ×0.7–1.4, random 3-D</text>
+  <text class="tx" x="654" y="446">rotation, amplitude ×0.7–1.3, noise σ 0.02</text>
+  <text class="sm" x="654" y="468">Token labels: mean density over its 2 samples;</text>
+  <text class="sm" x="654" y="482">padded and other-hand tokens are masked out</text>
+
+  <text class="group" x="640" y="526">PARAMETERS  ·  585,994 in total</text>
+  <rect class="side" x="640" y="534" width="336" height="206" rx="6"/>
+  <text class="num" x="654" y="556">encoder (CNN)</text><text class="num" x="962" y="556" text-anchor="end">166,560</text>
+  <text class="num" x="654" y="576">TSM temperature τ</text><text class="num" x="962" y="576" text-anchor="end">1</text>
+  <text class="num" x="654" y="596">TSM conv</text><text class="num" x="962" y="596" text-anchor="end">2,632</text>
+  <text class="num" x="654" y="616">to_token</text><text class="num" x="962" y="616" text-anchor="end">131,200</text>
+  <text class="num" x="654" y="636">positional embedding</text><text class="num" x="962" y="636" text-anchor="end">16,384</text>
+  <text class="num" x="654" y="656">transformer × 2</text><text class="num" x="962" y="656" text-anchor="end">264,960</text>
+  <text class="num" x="654" y="676">periodicity head</text><text class="num" x="962" y="676" text-anchor="end">129</text>
+  <text class="num" x="654" y="696">period head</text><text class="num" x="962" y="696" text-anchor="end">4,128</text>
+  <line x1="654" y1="706" x2="962" y2="706" stroke="#cbd5e0"/>
+  <text class="num" x="654" y="726" style="font-weight:700">IMU-RepNet</text><text class="num" x="962" y="726" text-anchor="end" style="font-weight:700">585,994</text>
+
+  <text class="group" x="640" y="776">TRAINING  ·  train.py</text>
+  <rect class="side" x="640" y="784" width="336" height="104" rx="6"/>
+  <text class="tx" x="654" y="806">AdamW, lr 1e-3, weight decay 1e-4, cosine</text>
+  <text class="tx" x="654" y="822">schedule, 40 epochs × 100 steps, grad clip 1.0</text>
+  <text class="tx" x="654" y="842">Checkpoint: best val score = final-count MAE</text>
+  <text class="tx" x="654" y="858">+ running-count error at 25/50/75 % of a set</text>
+  <text class="tx" x="654" y="878">Variants: repnet, no_tsm, no_synth × 3 seeds</text>
+
+  <text class="group" x="640" y="932" style="fill:#c05621">LOSS (masked tokens)</text>
+  <rect class="side" x="640" y="940" width="336" height="146" rx="6" style="stroke:#dd6b20"/>
+  <text class="tx" x="654" y="962">1.0 × BCE(p<tspan class="sb" baseline-shift="sub">t</tspan>, density &gt; 0), periodicity head</text>
+  <text class="tx" x="654" y="984">1.0 × soft cross-entropy on period bins,</text>
+  <text class="tx" x="666" y="1000">target Gaussian (σ 1 bin) at T = 1/density,</text>
+  <text class="tx" x="666" y="1016">on in-set tokens only</text>
+  <text class="tx" x="654" y="1038">0.5 × Huber(Σ predicted density · Δt,</text>
+  <text class="tx" x="666" y="1054">Σ target density · Δt): the window count</text>
+  <text class="sm" x="654" y="1076">weights: repnet.train.loss_weights</text>
+
+  <path class="loss" d="M580,990 L638,990"/>
+  <path class="loss" d="M580,1070 L638,1070"/>
+</svg>

@@ -1,0 +1,92 @@
+[
+  {
+    "tag": "repnet-seed42",
+    "variant": "repnet",
+    "seed": 42,
+    "best_val_score": 0.44515444672089677,
+    "best_val_mae": 0.1513157894736842,
+    "best_epoch": 8,
+    "train_seconds": 534.8219373226166,
+    "n_params": 585994
+  },
+  {
+    "tag": "repnet-seed43",
+    "variant": "repnet",
+    "seed": 43,
+    "best_val_score": 0.39527384663718723,
+    "best_val_mae": 0.13815789473684212,
+    "best_epoch": 16,
+    "train_seconds": 521.5062458515167,
+    "n_params": 585994
+  },
+  {
+    "tag": "repnet-seed44",
+    "variant": "repnet",
+    "seed": 44,
+    "best_val_score": 0.4904256953978914,
+    "best_val_mae": 0.2236842105263158,
+    "best_epoch": 14,
+    "train_seconds": 523.1892998218536,
+    "n_params": 585994
+  },
+  {
+    "tag": "no_tsm-seed42",
+    "variant": "no_tsm",
+    "seed": 42,
+    "best_val_score": 0.46177032289885106,
+    "best_val_mae": 0.17763157894736842,
+    "best_epoch": 18,
+    "train_seconds": 281.9425458908081,
+    "n_params": 460481
+  },
+  {
+    "tag": "no_tsm-seed43",
+    "variant": "no_tsm",
+    "seed": 43,
+    "best_val_score": 0.6407715610189204,
+    "best_val_mae": 0.3157894736842105,
+    "best_epoch": 15,
+    "train_seconds": 300.4147620201111,
+    "n_params": 460481
+  },
+  {
+    "tag": "no_tsm-seed44",
+    "variant": "no_tsm",
+    "seed": 44,
+    "best_val_score": 0.5636096721254262,
+    "best_val_mae": 0.23026315789473684,
+    "best_epoch": 18,
+    "train_seconds": 274.8331849575043,
+    "n_params": 460481
+  },
+  {
+    "tag": "no_synth-seed42",
+    "variant": "no_synth",
+    "seed": 42,
+    "best_val_score": 0.39708695438223285,
+    "best_val_mae": 0.16447368421052633,
+    "best_epoch": 16,
+    "train_seconds": 540.0447731018066,
+    "n_params": 585994
+  },
+  {
+    "tag": "no_synth-seed43",
+    "variant": "no_synth",
+    "seed": 43,
+    "best_val_score": 0.3725398383595443,
+    "best_val_mae": 0.14473684210526316,
+    "best_epoch": 18,
+    "train_seconds": 511.5865659713745,
+    "n_params": 585994
+  },
+  {
+    "tag": "no_synth-seed44",
+    "variant": "no_synth",
+    "seed": 44,
+    "best_val_score": 0.4291408779778669,
+    "best_val_mae": 0.19078947368421054,
+    "best_epoch": 23,
+    "train_seconds": 509.9995460510254,
+    "n_params": 585994
+  }
+]

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1206" viewBox="0 0 920 1206">
+  <title>Stage 1 v2 flow: from IMU streams to a rep count</title>
+  <style>
+    .title { font: 700 19px Helvetica, Arial, sans-serif; fill: #1a202c; }
+    .sub { font: 12px Helvetica, Arial, sans-serif; fill: #4a5568; }
+    .group { font: 700 11px Helvetica, Arial, sans-serif; fill: #718096; letter-spacing: 0.08em; }
+    .bt { font: 700 14.5px Helvetica, Arial, sans-serif; fill: #1a202c; }
+    .tag { font: 700 10px Helvetica, Arial, sans-serif; fill: #c05621; letter-spacing: 0.05em; }
+    .tx { font: 12px Helvetica, Arial, sans-serif; fill: #2d3748; }
+    .code { font: 11px Menlo, Consolas, monospace; fill: #718096; }
+    .box { fill: #f7fafc; stroke: #a0aec0; stroke-width: 1.2; }
+    .new { fill: #fffaf0; stroke: #dd6b20; stroke-width: 2; }
+    .grp { fill: none; stroke: #cbd5e0; stroke-width: 1; stroke-dasharray: 5 4; }
+    .ln { stroke: #4a5568; stroke-width: 1.6; fill: none; }
+    .ar { stroke: #4a5568; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect width="920" height="1206" fill="#ffffff"/>
+
+  <text class="title" x="24" y="36">Stage 1 v2: exercise-agnostic rep counting from one wearable IMU</text>
+  <text class="sub" x="24" y="58">Values are the MM-Fit settings (configs/mmfit.yaml), chosen by grid search on the train + val workouts only.</text>
+  <rect class="new" x="24" y="72" width="26" height="14" rx="3"/>
+  <text class="sub" x="58" y="84">new or changed in v2</text>
+  <rect class="box" x="210" y="72" width="26" height="14" rx="3"/>
+  <text class="sub" x="244" y="84">as in Stage 1 v1</text>
+
+  <!-- INPUT -->
+  <rect class="grp" x="24" y="110" width="872" height="96" rx="8"/>
+  <text class="group" x="40" y="128">INPUT</text>
+  <rect class="box" x="60" y="138" width="800" height="58" rx="6"/>
+  <text class="bt" x="76" y="161">Wearable IMU streams</text>
+  <text class="code" x="848" y="161" text-anchor="end">data/mm-fit/wXX/*.npy</text>
+  <text class="tx" x="76" y="181">One device: accelerometer (m/s²) + gyroscope (rad/s), ~100 Hz, irregular timestamps; set labels in video frames</text>
+
+  <!-- DATA PREPARATION -->
+  <rect class="grp" x="24" y="220" width="872" height="96" rx="8"/>
+  <text class="group" x="40" y="238">DATA PREPARATION</text>
+  <rect class="box" x="60" y="248" width="800" height="58" rx="6"/>
+  <text class="bt" x="76" y="271">Resample and align</text>
+  <text class="code" x="848" y="271" text-anchor="end">data/mmfit.py</text>
+  <text class="tx" x="76" y="291">Average duplicate timestamps; interpolate acc + gyro onto one uniform 100 Hz grid; video frame for every sample</text>
+
+  <!-- PREPROCESSING -->
+  <rect class="grp" x="24" y="330" width="872" height="176" rx="8"/>
+  <text class="group" x="40" y="348">PREPROCESSING · PER SESSION</text>
+  <rect class="new" x="60" y="358" width="800" height="58" rx="6"/>
+  <text class="bt" x="76" y="381">Center the channels, keep physical units<tspan class="tag" dx="10">CHANGED IN v2</tspan></text>
+  <text class="code" x="848" y="381" text-anchor="end">signal/preprocess.py</text>
+  <text class="tx" x="76" y="401">Subtract each channel's mean over in-set samples, no z-scoring (v1 z-scores): PCA then weights axes by real motion</text>
+  <rect class="box" x="60" y="438" width="800" height="58" rx="6"/>
+  <text class="bt" x="76" y="461">Band-pass 0.1–3 Hz</text>
+  <text class="code" x="848" y="461" text-anchor="end">signal/preprocess.py</text>
+  <text class="tx" x="76" y="481">Butterworth, order 4, zero-phase, over the whole session: removes gravity and drift (&lt; 0.1 Hz) and noise (&gt; 3 Hz)</text>
+
+  <!-- SEGMENTATION -->
+  <rect class="grp" x="24" y="520" width="872" height="96" rx="8"/>
+  <text class="group" x="40" y="538">SEGMENTATION</text>
+  <rect class="box" x="60" y="548" width="800" height="58" rx="6"/>
+  <text class="bt" x="76" y="571">Cut into sets</text>
+  <text class="code" x="848" y="571" text-anchor="end">data/mmfit.py · signal/segment.py</text>
+  <text class="tx" x="76" y="591">oracle: labelled set boundaries, frames → samples (MM-Fit benchmark) · auto: windowed-ACF activity detection</text>
+
+  <!-- SIGNAL PROCESSING -->
+  <rect class="grp" x="24" y="630" width="872" height="448" rx="8"/>
+  <text class="group" x="40" y="648">SIGNAL PROCESSING · PER SET (signal/pipeline.py: run_stage1)</text>
+  <rect class="box" x="60" y="658" width="800" height="58" rx="6"/>
+  <text class="bt" x="76" y="681">1-D projection: PC1</text>
+  <text class="code" x="848" y="681" text-anchor="end">signal/pca.py</text>
+  <text class="tx" x="76" y="701">SVD of the set's 6 channels → one signal along the dominant movement, whatever the exercise or watch orientation</text>
+
+  <rect class="box" x="60" y="738" width="800" height="74" rx="6"/>
+  <text class="bt" x="76" y="761">Period estimation T(t)</text>
+  <text class="code" x="848" y="761" text-anchor="end">signal/period.py</text>
+  <text class="tx" x="76" y="781">Unbiased ACF of PC1; period = first ACF peak ≥ 0.8 × the highest one at lags 0.4–6 s, refined by a parabolic fit</text>
+  <text class="tx" x="76" y="798">Repeated in sliding windows (≥ 8 s or 3 periods, hop 0.5 s), FFT cross-check, 5-window median → local period</text>
+
+  <rect class="new" x="60" y="834" width="800" height="58" rx="6"/>
+  <text class="bt" x="76" y="857">Adaptive low-pass<tspan class="tag" dx="10">NEW IN v2</tspan></text>
+  <text class="code" x="848" y="857" text-anchor="end">signal/pipeline.py</text>
+  <text class="tx" x="76" y="877">Butterworth order 2, zero-phase, cut-off 2 / median T (2 × rep frequency): smooths away sub-movements within a rep</text>
+
+  <rect class="box" x="60" y="914" width="390" height="74" rx="6"/>
+  <text class="bt" x="76" y="937">Peaks on +s<tspan class="tag" dx="10">RE-TUNED IN v2</tspan></text>
+  <text class="code" x="438" y="937" text-anchor="end">signal/peaks.py</text>
+  <text class="tx" x="76" y="957">Local maxima with prominence ≥ 0.15 × rolling IQR (8 s),</text>
+  <text class="tx" x="76" y="974">kept greedily by prominence, spacing ≥ 0.6 × T(t)</text>
+
+  <rect class="new" x="470" y="914" width="390" height="74" rx="6"/>
+  <text class="bt" x="486" y="937">Peaks on −s<tspan class="tag" dx="10">NEW IN v2</tspan></text>
+  <text class="tx" x="486" y="957">The same rule on the sign-flipped signal</text>
+  <text class="tx" x="486" y="974">(v1 keeps only the sign of the largest excursion)</text>
+
+  <rect class="new" x="60" y="1010" width="800" height="58" rx="6"/>
+  <text class="bt" x="76" y="1033">Max-count polarity<tspan class="tag" dx="10">NEW IN v2</tspan></text>
+  <text class="code" x="848" y="1033" text-anchor="end">signal/pipeline.py</text>
+  <text class="tx" x="76" y="1053">Keep the side with more peaks: a rep moves away from rest, so N reps give N peaks there but N − 1 on the rest side</text>
+
+  <!-- OUTPUT -->
+  <rect class="grp" x="24" y="1092" width="872" height="96" rx="8"/>
+  <text class="group" x="40" y="1110">OUTPUT</text>
+  <rect class="box" x="60" y="1120" width="800" height="58" rx="6"/>
+  <text class="bt" x="76" y="1143">Rep count</text>
+  <text class="code" x="848" y="1143" text-anchor="end">Stage1Result</text>
+  <text class="tx" x="76" y="1163">Count = number of peaks, plus each rep's time, local period, prominence and width</text>
+
+  <!-- arrows -->
+  <path class="ar" d="M460,196 V248"/>
+  <path class="ar" d="M460,306 V358"/>
+  <path class="ar" d="M460,416 V438"/>
+  <path class="ar" d="M460,496 V548"/>
+  <path class="ar" d="M460,606 V658"/>
+  <path class="ar" d="M460,716 V738"/>
+  <path class="ar" d="M460,812 V834"/>
+  <path class="ar" d="M460,892 V903 H255 V914"/>
+  <path class="ar" d="M460,903 H665 V914"/>
+  <path class="ln" d="M255,988 V999 H665 V988"/>
+  <path class="ar" d="M460,999 V1010"/>
+  <path class="ar" d="M460,1068 V1120"/>
+</svg>

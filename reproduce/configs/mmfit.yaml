@@ -1,0 +1,112 @@
+# MM-Fit rep-counting benchmark (scripts/mmfit_benchmark.py).
+# Paths are relative to the repository root.
+
+seed: 42
+
+paths:
+  root: data/mm-fit
+  results_dir: results
+  stage1_v1_config: configs/default.yaml   # its `signal` section is the original Stage 1 ("S1-v1")
+
+data:
+  fs: 100.0                     # Hz; native smartwatch rate, every stream is resampled onto this grid
+  devices: [sw_l, sw_r]         # left and right smartwatch, each evaluated as a single-device counter
+  min_set_seconds: 1.0
+  # Exercises done with alternating arms: a watch only sees the reps of its own arm (about half),
+  # so they are reported apart from the overall numbers. Checked per set by `alternation` below.
+  other_hand_exercises: [bicep_curls]
+  splits:                       # standard MM-Fit splits, by workout (never by set)
+    train: [w01, w02, w03, w04, w06, w07, w08, w16, w17, w18]
+    val: [w14, w15, w19]
+    test: [w00, w05, w12, w13, w20]
+    unseen: [w09, w10, w11]     # subjects not seen in the other splits
+  tune_splits: [train, val]
+
+# ---------------------------------------------------------------- Stage 1 v2 (proposed)
+# Same keys as configs/default.yaml. lowpass_harmonics, alpha, beta and dominance_ratio hold the values the
+# grid search in `tuning` chose on train + val; the benchmark re-runs that search every time.
+signal:
+  bandpass: [0.1, 3.0]          # Hz
+  bandpass_order: 4
+  use_c1_in_pca: false          # MM-Fit has no C_1 channel
+  standardize: false            # physical units (m/s^2, rad/s): PC1 weights axes by how much they move
+  harmonic_margin: null         # tuned below (null: off)
+  lowpass_harmonics: 2.0        # low-pass PC1 at 2x the rep frequency (REP_COUNTING.md uses a fixed 1 Hz)
+  lowpass_order: 2
+  polarity: max_count           # count on PC1 and -PC1, keep the larger count (REP_COUNTING.md)
+  period:
+    lag_range_s: [0.4, 6.0]
+    window_s: 8.0
+    window_periods: 3.0
+    hop_s: 0.5
+    max_lag_frac: 0.5
+    dominance_ratio: 0.8
+    fft_disagree_factor: 2.0
+    median_filter_windows: 5
+    fft_pad_factor: 4
+  peaks:
+    alpha: 0.6                  # min distance = alpha * T_local (REP_COUNTING.md: 0.6)
+    beta: 0.15                  # min prominence = beta * rolling IQR
+    iqr_window_s: 8.0
+    width_rel_height: 0.5
+
+# ---------------------------------------------------------------- Baselines
+methods:
+  B1:                           # naive peaks on |acc|
+    lowpass_hz: 3.0
+    order: 2
+    distance_s: 0.5
+    prominence_std: 0.3
+  B3:                           # moving average of |acc|, mean crossings with hysteresis
+    window_s: 0.5
+    hysteresis_std: 0.1
+  B4:                           # REP_COUNTING.md section 6, as published (not tuned)
+    lowpass_hz: 1.0
+    order: 2
+    lag_range_s: [0.8, 6.0]
+    distance_periods: 0.6
+    prominence_std: 0.3
+
+# Grid search on `tune_splits`, same-hand sets, both watches: lowest MAE wins (ties: higher exact).
+tuning:
+  grids:
+    B1:
+      lowpass_hz: [1.0, 2.0, 3.0, 5.0]
+      distance_s: [0.3, 0.6, 1.0, 1.5]
+      prominence_std: [0.1, 0.3, 0.5, 1.0]
+    B3:
+      window_s: [0.25, 0.5, 1.0, 1.5]
+      hysteresis_std: [0.0, 0.1, 0.25, 0.5, 1.0]
+    S1-v1-tuned:                # the original Stage 1 with re-tuned parameters, no new steps
+      peaks.alpha: [0.5, 0.6, 0.7]
+      peaks.beta: [0.1, 0.15, 0.2, 0.3]
+      period.dominance_ratio: [0.7, 0.8]
+    S1-v2:
+      lowpass_harmonics: [1.5, 2.0, 2.5, 3.0]
+      peaks.alpha: [0.5, 0.6, 0.7]
+      peaks.beta: [0.1, 0.15, 0.2, 0.3]
+      period.dominance_ratio: [0.7, 0.8]
+
+# Tuned S1-v2 with one change each, evaluated after tuning.
+ablations:
+  "without adaptive low-pass": {lowpass_harmonics: null}
+  "without max-count polarity": {polarity: excursion}
+  "with z-scored channels (v1 preprocessing)": {standardize: true}
+  "with v1 peak parameters (alpha 0.5, beta 0.3)": {peaks.alpha: 0.5, peaks.beta: 0.3}
+  # Not part of S1-v2: it never helped on train + val (it doubles the period of alternating-leg
+  # lunges), so it stays off; shown to make the trade-off visible.
+  "with harmonic check, margin 0.2 (not selected)": {harmonic_margin: 0.2}
+
+alternation:                    # per-set check of other_hand_exercises with both watches
+  devices: [sw_l, sw_r]
+  envelope_lowpass_hz: 1.5
+  order: 2
+  max_lag_s: 1.5                # search range for the left/right watch clock offset
+  offset_flag_s: 0.2            # sessions whose median offset exceeds this are flagged (not synced)
+
+report:
+  headline_split: test
+  extra_splits: [unseen]
+  example_device: sw_l
+  n_worst_sets: 8
+  n_bootstrap: 1000

@@ -1,0 +1,463 @@
+train: 20 streams, 548 same-hand sets, 471 with Stage 1 pseudo-events; val: 152 sets
+device mps
+--- repnet-seed42
+repnet-seed42 epoch   0 val score 1.980 MAE 1.151 ce 2.867 bce 0.430 count 1.114 [14s]
+repnet-seed42 epoch   1 val score 1.005 MAE 0.526 ce 2.294 bce 0.300 count 0.600 [28s]
+repnet-seed42 epoch   2 val score 0.887 MAE 0.454 ce 2.024 bce 0.223 count 0.371 [42s]
+repnet-seed42 epoch   3 val score 0.639 MAE 0.289 ce 1.899 bce 0.157 count 0.221 [55s]
+repnet-seed42 epoch   4 val score 0.739 MAE 0.349 ce 1.846 bce 0.138 count 0.162 [68s]
+repnet-seed42 epoch   5 val score 0.579 MAE 0.270 ce 1.836 bce 0.129 count 0.146 [82s]
+repnet-seed42 epoch   6 val score 0.507 MAE 0.217 ce 1.825 bce 0.119 count 0.127 [96s]
+repnet-seed42 epoch   7 val score 0.610 MAE 0.276 ce 1.800 bce 0.118 count 0.118 [109s]
+repnet-seed42 epoch   8 val score 0.445 MAE 0.151 ce 1.794 bce 0.110 count 0.104 [121s]
+repnet-seed42 epoch   9 val score 1.015 MAE 0.579 ce 1.797 bce 0.104 count 0.100 [134s]
+repnet-seed42 epoch  10 val score 0.769 MAE 0.329 ce 1.788 bce 0.103 count 0.090 [147s]
+repnet-seed42 epoch  11 val score 0.701 MAE 0.309 ce 1.771 bce 0.099 count 0.086 [160s]
+repnet-seed42 epoch  12 val score 0.832 MAE 0.388 ce 1.772 bce 0.097 count 0.081 [173s]
+repnet-seed42 epoch  13 val score 0.837 MAE 0.447 ce 1.757 bce 0.090 count 0.079 [185s]
+repnet-seed42 epoch  14 val score 0.701 MAE 0.329 ce 1.751 bce 0.086 count 0.076 [198s]
+repnet-seed42 epoch  15 val score 0.561 MAE 0.250 ce 1.753 bce 0.086 count 0.068 [211s]
+repnet-seed42 epoch  16 val score 1.064 MAE 0.572 ce 1.749 bce 0.083 count 0.069 [224s]
+repnet-seed42 epoch  17 val score 0.759 MAE 0.388 ce 1.747 bce 0.079 count 0.065 [237s]
+repnet-seed42 epoch  18 val score 0.502 MAE 0.230 ce 1.747 bce 0.079 count 0.066 [249s]
+repnet-seed42 epoch  19 val score 0.652 MAE 0.303 ce 1.727 bce 0.077 count 0.063 [262s]
+repnet-seed42 epoch  20 val score 0.805 MAE 0.368 ce 1.741 bce 0.071 count 0.061 [275s]
+repnet-seed42 epoch  21 val score 0.838 MAE 0.421 ce 1.727 bce 0.073 count 0.057 [288s]
+repnet-seed42 epoch  22 val score 0.870 MAE 0.454 ce 1.726 bce 0.073 count 0.057 [301s]
+repnet-seed42 epoch  23 val score 0.687 MAE 0.349 ce 1.722 bce 0.072 count 0.057 [313s]
+repnet-seed42 epoch  24 val score 0.619 MAE 0.322 ce 1.718 bce 0.070 count 0.054 [328s]
+repnet-seed42 epoch  25 val score 0.820 MAE 0.441 ce 1.716 bce 0.068 count 0.053 [343s]
+repnet-seed42 epoch  26 val score 0.762 MAE 0.414 ce 1.714 bce 0.072 count 0.057 [357s]
+repnet-seed42 epoch  27 val score 0.528 MAE 0.243 ce 1.722 bce 0.071 count 0.055 [371s]
+repnet-seed42 epoch  28 val score 0.765 MAE 0.421 ce 1.712 bce 0.067 count 0.050 [384s]
+repnet-seed42 epoch  29 val score 0.694 MAE 0.349 ce 1.702 bce 0.065 count 0.051 [398s]
+repnet-seed42 epoch  30 val score 0.769 MAE 0.401 ce 1.711 bce 0.064 count 0.050 [412s]
+repnet-seed42 epoch  31 val score 0.719 MAE 0.375 ce 1.706 bce 0.063 count 0.047 [425s]
+repnet-seed42 epoch  32 val score 0.597 MAE 0.283 ce 1.711 bce 0.068 count 0.053 [439s]
+repnet-seed42 epoch  33 val score 0.657 MAE 0.336 ce 1.700 bce 0.060 count 0.044 [452s]
+repnet-seed42 epoch  34 val score 0.836 MAE 0.461 ce 1.702 bce 0.060 count 0.041 [466s]
+repnet-seed42 epoch  35 val score 0.775 MAE 0.408 ce 1.696 bce 0.063 count 0.045 [480s]
+repnet-seed42 epoch  36 val score 0.796 MAE 0.428 ce 1.702 bce 0.060 count 0.045 [493s]
+repnet-seed42 epoch  37 val score 0.767 MAE 0.408 ce 1.709 bce 0.062 count 0.048 [507s]
+repnet-seed42 epoch  38 val score 0.794 MAE 0.428 ce 1.698 bce 0.063 count 0.047 [521s]
+repnet-seed42 epoch  39 val score 0.794 MAE 0.428 ce 1.707 bce 0.058 count 0.041 [535s]
+--- repnet-seed43
+repnet-seed43 epoch   0 val score 1.948 MAE 1.164 ce 2.831 bce 0.459 count 1.149 [14s]
+repnet-seed43 epoch   1 val score 1.847 MAE 0.961 ce 2.438 bce 0.336 count 0.707 [28s]
+repnet-seed43 epoch   2 val score 0.971 MAE 0.434 ce 2.227 bce 0.313 count 0.611 [42s]
+repnet-seed43 epoch   3 val score 0.715 MAE 0.276 ce 2.046 bce 0.224 count 0.366 [55s]
+repnet-seed43 epoch   4 val score 0.501 MAE 0.158 ce 1.948 bce 0.189 count 0.277 [69s]
+repnet-seed43 epoch   5 val score 0.505 MAE 0.197 ce 1.908 bce 0.159 count 0.221 [82s]
+repnet-seed43 epoch   6 val score 0.794 MAE 0.362 ce 1.855 bce 0.144 count 0.171 [96s]
+repnet-seed43 epoch   7 val score 0.465 MAE 0.132 ce 1.838 bce 0.124 count 0.129 [109s]
+repnet-seed43 epoch   8 val score 0.771 MAE 0.368 ce 1.811 bce 0.112 count 0.110 [122s]
+repnet-seed43 epoch   9 val score 0.898 MAE 0.526 ce 1.801 bce 0.115 count 0.110 [135s]
+repnet-seed43 epoch  10 val score 0.533 MAE 0.237 ce 1.801 bce 0.111 count 0.108 [148s]
+repnet-seed43 epoch  11 val score 1.069 MAE 0.579 ce 1.783 bce 0.103 count 0.095 [160s]
+repnet-seed43 epoch  12 val score 0.907 MAE 0.474 ce 1.786 bce 0.105 count 0.095 [173s]
+repnet-seed43 epoch  13 val score 0.468 MAE 0.184 ce 1.773 bce 0.095 count 0.084 [186s]
+repnet-seed43 epoch  14 val score 0.524 MAE 0.224 ce 1.767 bce 0.092 count 0.078 [199s]
+repnet-seed43 epoch  15 val score 0.472 MAE 0.204 ce 1.765 bce 0.088 count 0.077 [211s]
+repnet-seed43 epoch  16 val score 0.395 MAE 0.138 ce 1.762 bce 0.094 count 0.082 [224s]
+repnet-seed43 epoch  17 val score 0.543 MAE 0.230 ce 1.764 bce 0.084 count 0.067 [237s]
+repnet-seed43 epoch  18 val score 0.736 MAE 0.388 ce 1.757 bce 0.085 count 0.074 [250s]
+repnet-seed43 epoch  19 val score 0.627 MAE 0.309 ce 1.754 bce 0.084 count 0.072 [262s]
+repnet-seed43 epoch  20 val score 0.887 MAE 0.441 ce 1.743 bce 0.082 count 0.066 [275s]
+repnet-seed43 epoch  21 val score 1.025 MAE 0.572 ce 1.747 bce 0.078 count 0.063 [288s]
+repnet-seed43 epoch  22 val score 0.560 MAE 0.250 ce 1.739 bce 0.081 count 0.064 [301s]
+repnet-seed43 epoch  23 val score 0.491 MAE 0.230 ce 1.729 bce 0.079 count 0.060 [314s]
+repnet-seed43 epoch  24 val score 0.550 MAE 0.257 ce 1.728 bce 0.075 count 0.062 [327s]
+repnet-seed43 epoch  25 val score 0.729 MAE 0.355 ce 1.726 bce 0.071 count 0.054 [339s]
+repnet-seed43 epoch  26 val score 0.451 MAE 0.178 ce 1.720 bce 0.070 count 0.052 [352s]
+repnet-seed43 epoch  27 val score 0.561 MAE 0.289 ce 1.729 bce 0.073 count 0.054 [365s]
+repnet-seed43 epoch  28 val score 0.549 MAE 0.257 ce 1.723 bce 0.069 count 0.053 [378s]
+repnet-seed43 epoch  29 val score 0.801 MAE 0.434 ce 1.722 bce 0.069 count 0.054 [391s]
+repnet-seed43 epoch  30 val score 0.470 MAE 0.204 ce 1.725 bce 0.069 count 0.051 [403s]
+repnet-seed43 epoch  31 val score 0.574 MAE 0.270 ce 1.717 bce 0.063 count 0.048 [416s]
+repnet-seed43 epoch  32 val score 0.724 MAE 0.382 ce 1.714 bce 0.071 count 0.055 [429s]
+repnet-seed43 epoch  33 val score 0.677 MAE 0.355 ce 1.695 bce 0.063 count 0.046 [442s]
+repnet-seed43 epoch  34 val score 0.682 MAE 0.362 ce 1.715 bce 0.068 count 0.051 [455s]
+repnet-seed43 epoch  35 val score 0.642 MAE 0.309 ce 1.710 bce 0.068 count 0.051 [468s]
+repnet-seed43 epoch  36 val score 0.634 MAE 0.309 ce 1.704 bce 0.063 count 0.043 [481s]
+repnet-seed43 epoch  37 val score 0.706 MAE 0.362 ce 1.704 bce 0.065 count 0.048 [495s]
+repnet-seed43 epoch  38 val score 0.686 MAE 0.349 ce 1.703 bce 0.062 count 0.045 [508s]
+repnet-seed43 epoch  39 val score 0.694 MAE 0.355 ce 1.715 bce 0.066 count 0.049 [522s]
+--- repnet-seed44
+repnet-seed44 epoch   0 val score 1.517 MAE 0.941 ce 2.744 bce 0.443 count 0.965 [13s]
+repnet-seed44 epoch   1 val score 0.858 MAE 0.309 ce 2.119 bce 0.245 count 0.430 [26s]
+repnet-seed44 epoch   2 val score 0.685 MAE 0.309 ce 1.899 bce 0.164 count 0.203 [39s]
+repnet-seed44 epoch   3 val score 0.933 MAE 0.480 ce 1.849 bce 0.128 count 0.145 [52s]
+repnet-seed44 epoch   4 val score 0.796 MAE 0.336 ce 1.834 bce 0.126 count 0.121 [65s]
+repnet-seed44 epoch   5 val score 0.818 MAE 0.428 ce 1.821 bce 0.108 count 0.108 [77s]
+repnet-seed44 epoch   6 val score 0.589 MAE 0.270 ce 1.808 bce 0.114 count 0.107 [90s]
+repnet-seed44 epoch   7 val score 0.719 MAE 0.296 ce 1.804 bce 0.101 count 0.098 [103s]
+repnet-seed44 epoch   8 val score 0.527 MAE 0.230 ce 1.783 bce 0.094 count 0.089 [116s]
+repnet-seed44 epoch   9 val score 0.604 MAE 0.237 ce 1.773 bce 0.089 count 0.084 [128s]
+repnet-seed44 epoch  10 val score 0.794 MAE 0.388 ce 1.774 bce 0.097 count 0.082 [141s]
+repnet-seed44 epoch  11 val score 0.650 MAE 0.289 ce 1.782 bce 0.099 count 0.090 [154s]
+repnet-seed44 epoch  12 val score 0.718 MAE 0.368 ce 1.763 bce 0.089 count 0.082 [167s]
+repnet-seed44 epoch  13 val score 0.666 MAE 0.289 ce 1.763 bce 0.085 count 0.073 [180s]
+repnet-seed44 epoch  14 val score 0.490 MAE 0.224 ce 1.761 bce 0.082 count 0.071 [193s]
+repnet-seed44 epoch  15 val score 0.524 MAE 0.211 ce 1.745 bce 0.082 count 0.066 [206s]
+repnet-seed44 epoch  16 val score 0.851 MAE 0.447 ce 1.741 bce 0.079 count 0.064 [219s]
+repnet-seed44 epoch  17 val score 0.812 MAE 0.467 ce 1.747 bce 0.078 count 0.060 [232s]
+repnet-seed44 epoch  18 val score 0.588 MAE 0.283 ce 1.733 bce 0.076 count 0.063 [245s]
+repnet-seed44 epoch  19 val score 0.528 MAE 0.243 ce 1.739 bce 0.076 count 0.065 [258s]
+repnet-seed44 epoch  20 val score 0.540 MAE 0.243 ce 1.733 bce 0.077 count 0.059 [270s]
+repnet-seed44 epoch  21 val score 0.611 MAE 0.309 ce 1.736 bce 0.077 count 0.060 [283s]
+repnet-seed44 epoch  22 val score 0.760 MAE 0.375 ce 1.723 bce 0.071 count 0.057 [296s]
+repnet-seed44 epoch  23 val score 0.662 MAE 0.322 ce 1.725 bce 0.067 count 0.054 [309s]
+repnet-seed44 epoch  24 val score 0.556 MAE 0.276 ce 1.719 bce 0.070 count 0.053 [322s]
+repnet-seed44 epoch  25 val score 0.494 MAE 0.224 ce 1.727 bce 0.072 count 0.055 [335s]
+repnet-seed44 epoch  26 val score 0.596 MAE 0.289 ce 1.717 bce 0.070 count 0.054 [348s]
+repnet-seed44 epoch  27 val score 0.594 MAE 0.276 ce 1.718 bce 0.068 count 0.055 [361s]
+repnet-seed44 epoch  28 val score 0.820 MAE 0.447 ce 1.716 bce 0.067 count 0.056 [374s]
+repnet-seed44 epoch  29 val score 0.707 MAE 0.355 ce 1.709 bce 0.065 count 0.052 [387s]
+repnet-seed44 epoch  30 val score 0.657 MAE 0.316 ce 1.715 bce 0.062 count 0.047 [400s]
+repnet-seed44 epoch  31 val score 0.810 MAE 0.434 ce 1.705 bce 0.064 count 0.048 [413s]
+repnet-seed44 epoch  32 val score 0.711 MAE 0.382 ce 1.709 bce 0.062 count 0.046 [426s]
+repnet-seed44 epoch  33 val score 0.669 MAE 0.349 ce 1.712 bce 0.059 count 0.042 [439s]
+repnet-seed44 epoch  34 val score 0.792 MAE 0.428 ce 1.697 bce 0.063 count 0.046 [452s]
+repnet-seed44 epoch  35 val score 0.760 MAE 0.408 ce 1.706 bce 0.061 count 0.043 [465s]
+repnet-seed44 epoch  36 val score 0.752 MAE 0.401 ce 1.696 bce 0.061 count 0.046 [478s]
+repnet-seed44 epoch  37 val score 0.679 MAE 0.342 ce 1.709 bce 0.060 count 0.042 [492s]
+repnet-seed44 epoch  38 val score 0.711 MAE 0.368 ce 1.699 bce 0.062 count 0.044 [507s]
+repnet-seed44 epoch  39 val score 0.712 MAE 0.368 ce 1.702 bce 0.059 count 0.043 [523s]
+--- no_tsm-seed42
+no_tsm-seed42 epoch   0 val score 1.549 MAE 0.789 ce 2.762 bce 0.440 count 1.028 [7s]
+no_tsm-seed42 epoch   1 val score 1.177 MAE 0.599 ce 2.190 bce 0.300 count 0.492 [15s]
+no_tsm-seed42 epoch   2 val score 0.981 MAE 0.599 ce 2.087 bce 0.249 count 0.382 [22s]
+no_tsm-seed42 epoch   3 val score 1.475 MAE 0.770 ce 2.010 bce 0.208 count 0.311 [28s]
+no_tsm-seed42 epoch   4 val score 0.895 MAE 0.480 ce 1.938 bce 0.188 count 0.255 [35s]
+no_tsm-seed42 epoch   5 val score 1.449 MAE 0.868 ce 1.934 bce 0.172 count 0.242 [42s]
+no_tsm-seed42 epoch   6 val score 1.340 MAE 0.737 ce 1.922 bce 0.156 count 0.213 [48s]
+no_tsm-seed42 epoch   7 val score 0.723 MAE 0.329 ce 1.883 bce 0.154 count 0.212 [55s]
+no_tsm-seed42 epoch   8 val score 1.247 MAE 0.717 ce 1.890 bce 0.144 count 0.194 [62s]
+no_tsm-seed42 epoch   9 val score 0.930 MAE 0.507 ce 1.866 bce 0.133 count 0.170 [69s]
+no_tsm-seed42 epoch  10 val score 0.814 MAE 0.414 ce 1.858 bce 0.133 count 0.162 [76s]
+no_tsm-seed42 epoch  11 val score 0.796 MAE 0.395 ce 1.826 bce 0.125 count 0.151 [84s]
+no_tsm-seed42 epoch  12 val score 1.099 MAE 0.612 ce 1.821 bce 0.125 count 0.147 [91s]
+no_tsm-seed42 epoch  13 val score 1.107 MAE 0.586 ce 1.807 bce 0.116 count 0.140 [98s]
+no_tsm-seed42 epoch  14 val score 1.413 MAE 0.763 ce 1.795 bce 0.109 count 0.132 [105s]
+no_tsm-seed42 epoch  15 val score 0.775 MAE 0.382 ce 1.796 bce 0.112 count 0.123 [111s]
+no_tsm-seed42 epoch  16 val score 1.378 MAE 0.796 ce 1.790 bce 0.111 count 0.119 [118s]
+no_tsm-seed42 epoch  17 val score 1.124 MAE 0.618 ce 1.776 bce 0.100 count 0.109 [125s]
+no_tsm-seed42 epoch  18 val score 0.462 MAE 0.178 ce 1.774 bce 0.102 count 0.108 [131s]
+no_tsm-seed42 epoch  19 val score 0.689 MAE 0.316 ce 1.756 bce 0.097 count 0.103 [138s]
+no_tsm-seed42 epoch  20 val score 0.963 MAE 0.513 ce 1.769 bce 0.095 count 0.105 [145s]
+no_tsm-seed42 epoch  21 val score 0.996 MAE 0.513 ce 1.745 bce 0.091 count 0.088 [151s]
+no_tsm-seed42 epoch  22 val score 0.884 MAE 0.480 ce 1.748 bce 0.094 count 0.086 [158s]
+no_tsm-seed42 epoch  23 val score 0.703 MAE 0.342 ce 1.740 bce 0.089 count 0.080 [165s]
+no_tsm-seed42 epoch  24 val score 0.645 MAE 0.303 ce 1.739 bce 0.084 count 0.081 [171s]
+no_tsm-seed42 epoch  25 val score 0.762 MAE 0.375 ce 1.734 bce 0.079 count 0.076 [178s]
+no_tsm-seed42 epoch  26 val score 0.608 MAE 0.289 ce 1.734 bce 0.087 count 0.084 [185s]
+no_tsm-seed42 epoch  27 val score 0.856 MAE 0.441 ce 1.740 bce 0.082 count 0.075 [192s]
+no_tsm-seed42 epoch  28 val score 0.741 MAE 0.375 ce 1.731 bce 0.079 count 0.073 [199s]
+no_tsm-seed42 epoch  29 val score 0.739 MAE 0.368 ce 1.722 bce 0.081 count 0.073 [205s]
+no_tsm-seed42 epoch  30 val score 0.875 MAE 0.434 ce 1.730 bce 0.076 count 0.072 [212s]
+no_tsm-seed42 epoch  31 val score 0.805 MAE 0.421 ce 1.722 bce 0.076 count 0.066 [219s]
+no_tsm-seed42 epoch  32 val score 0.728 MAE 0.362 ce 1.731 bce 0.077 count 0.070 [226s]
+no_tsm-seed42 epoch  33 val score 0.708 MAE 0.355 ce 1.715 bce 0.069 count 0.057 [233s]
+no_tsm-seed42 epoch  34 val score 0.911 MAE 0.467 ce 1.719 bce 0.070 count 0.062 [240s]
+no_tsm-seed42 epoch  35 val score 0.800 MAE 0.414 ce 1.713 bce 0.071 count 0.062 [248s]
+no_tsm-seed42 epoch  36 val score 0.844 MAE 0.434 ce 1.714 bce 0.071 count 0.063 [255s]
+no_tsm-seed42 epoch  37 val score 0.793 MAE 0.408 ce 1.722 bce 0.072 count 0.065 [264s]
+no_tsm-seed42 epoch  38 val score 0.804 MAE 0.414 ce 1.712 bce 0.073 count 0.062 [272s]
+no_tsm-seed42 epoch  39 val score 0.804 MAE 0.414 ce 1.720 bce 0.069 count 0.058 [282s]
+--- no_tsm-seed43
+no_tsm-seed43 epoch   0 val score 1.013 MAE 0.421 ce 2.603 bce 0.428 count 0.956 [9s]
+no_tsm-seed43 epoch   1 val score 0.914 MAE 0.467 ce 2.126 bce 0.279 count 0.454 [18s]
+no_tsm-seed43 epoch   2 val score 1.015 MAE 0.447 ce 2.028 bce 0.230 count 0.356 [27s]
+no_tsm-seed43 epoch   3 val score 0.844 MAE 0.408 ce 1.965 bce 0.207 count 0.292 [34s]
+no_tsm-seed43 epoch   4 val score 1.390 MAE 0.770 ce 1.953 bce 0.176 count 0.258 [43s]
+no_tsm-seed43 epoch   5 val score 1.826 MAE 1.007 ce 1.910 bce 0.162 count 0.225 [50s]
+no_tsm-seed43 epoch   6 val score 1.462 MAE 0.842 ce 1.891 bce 0.149 count 0.212 [57s]
+no_tsm-seed43 epoch   7 val score 0.999 MAE 0.526 ce 1.868 bce 0.140 count 0.179 [64s]
+no_tsm-seed43 epoch   8 val score 1.150 MAE 0.592 ce 1.869 bce 0.132 count 0.176 [71s]
+no_tsm-seed43 epoch   9 val score 1.272 MAE 0.743 ce 1.852 bce 0.129 count 0.168 [81s]
+no_tsm-seed43 epoch  10 val score 1.492 MAE 0.796 ce 1.830 bce 0.123 count 0.150 [88s]
+no_tsm-seed43 epoch  11 val score 1.057 MAE 0.520 ce 1.821 bce 0.119 count 0.141 [97s]
+no_tsm-seed43 epoch  12 val score 1.268 MAE 0.724 ce 1.813 bce 0.124 count 0.145 [108s]
+no_tsm-seed43 epoch  13 val score 1.109 MAE 0.632 ce 1.808 bce 0.108 count 0.128 [117s]
+no_tsm-seed43 epoch  14 val score 0.785 MAE 0.388 ce 1.795 bce 0.105 count 0.116 [127s]
+no_tsm-seed43 epoch  15 val score 0.641 MAE 0.316 ce 1.786 bce 0.104 count 0.111 [136s]
+no_tsm-seed43 epoch  16 val score 0.791 MAE 0.408 ce 1.780 bce 0.110 count 0.112 [143s]
+no_tsm-seed43 epoch  17 val score 0.845 MAE 0.447 ce 1.787 bce 0.101 count 0.102 [149s]
+no_tsm-seed43 epoch  18 val score 1.015 MAE 0.526 ce 1.766 bce 0.098 count 0.109 [156s]
+no_tsm-seed43 epoch  19 val score 0.827 MAE 0.441 ce 1.766 bce 0.094 count 0.099 [164s]
+no_tsm-seed43 epoch  20 val score 1.272 MAE 0.724 ce 1.757 bce 0.091 count 0.097 [171s]
+no_tsm-seed43 epoch  21 val score 1.362 MAE 0.763 ce 1.765 bce 0.090 count 0.095 [178s]
+no_tsm-seed43 epoch  22 val score 0.876 MAE 0.500 ce 1.756 bce 0.090 count 0.090 [185s]
+no_tsm-seed43 epoch  23 val score 0.969 MAE 0.533 ce 1.741 bce 0.089 count 0.082 [191s]
+no_tsm-seed43 epoch  24 val score 1.201 MAE 0.671 ce 1.736 bce 0.083 count 0.082 [198s]
+no_tsm-seed43 epoch  25 val score 1.132 MAE 0.625 ce 1.730 bce 0.083 count 0.079 [205s]
+no_tsm-seed43 epoch  26 val score 0.687 MAE 0.322 ce 1.731 bce 0.082 count 0.077 [212s]
+no_tsm-seed43 epoch  27 val score 0.730 MAE 0.395 ce 1.733 bce 0.079 count 0.073 [218s]
+no_tsm-seed43 epoch  28 val score 0.841 MAE 0.428 ce 1.728 bce 0.074 count 0.068 [225s]
+no_tsm-seed43 epoch  29 val score 0.783 MAE 0.408 ce 1.727 bce 0.072 count 0.067 [232s]
+no_tsm-seed43 epoch  30 val score 0.723 MAE 0.375 ce 1.732 bce 0.081 count 0.071 [239s]
+no_tsm-seed43 epoch  31 val score 0.757 MAE 0.395 ce 1.721 bce 0.072 count 0.066 [246s]
+no_tsm-seed43 epoch  32 val score 0.916 MAE 0.513 ce 1.721 bce 0.081 count 0.072 [252s]
+no_tsm-seed43 epoch  33 val score 0.840 MAE 0.454 ce 1.700 bce 0.072 count 0.063 [259s]
+no_tsm-seed43 epoch  34 val score 0.939 MAE 0.513 ce 1.716 bce 0.077 count 0.065 [265s]
+no_tsm-seed43 epoch  35 val score 0.841 MAE 0.441 ce 1.722 bce 0.076 count 0.070 [271s]
+no_tsm-seed43 epoch  36 val score 0.893 MAE 0.480 ce 1.706 bce 0.072 count 0.063 [278s]
+no_tsm-seed43 epoch  37 val score 0.922 MAE 0.507 ce 1.709 bce 0.074 count 0.064 [285s]
+no_tsm-seed43 epoch  38 val score 0.928 MAE 0.507 ce 1.710 bce 0.069 count 0.060 [293s]
+no_tsm-seed43 epoch  39 val score 0.927 MAE 0.507 ce 1.716 bce 0.072 count 0.062 [300s]
+--- no_tsm-seed44
+no_tsm-seed44 epoch   0 val score 1.773 MAE 1.033 ce 2.662 bce 0.434 count 0.975 [7s]
+no_tsm-seed44 epoch   1 val score 1.615 MAE 0.895 ce 2.165 bce 0.312 count 0.513 [14s]
+no_tsm-seed44 epoch   2 val score 1.032 MAE 0.533 ce 2.050 bce 0.254 count 0.387 [21s]
+no_tsm-seed44 epoch   3 val score 1.823 MAE 0.921 ce 1.992 bce 0.218 count 0.313 [28s]
+no_tsm-seed44 epoch   4 val score 0.766 MAE 0.421 ce 1.956 bce 0.186 count 0.261 [35s]
+no_tsm-seed44 epoch   5 val score 0.990 MAE 0.546 ce 1.916 bce 0.162 count 0.220 [43s]
+no_tsm-seed44 epoch   6 val score 1.097 MAE 0.566 ce 1.909 bce 0.163 count 0.208 [50s]
+no_tsm-seed44 epoch   7 val score 0.745 MAE 0.388 ce 1.876 bce 0.145 count 0.184 [57s]
+no_tsm-seed44 epoch   8 val score 1.094 MAE 0.605 ce 1.853 bce 0.130 count 0.167 [63s]
+no_tsm-seed44 epoch   9 val score 0.751 MAE 0.329 ce 1.849 bce 0.129 count 0.178 [70s]
+no_tsm-seed44 epoch  10 val score 1.519 MAE 0.928 ce 1.828 bce 0.134 count 0.158 [77s]
+no_tsm-seed44 epoch  11 val score 0.677 MAE 0.336 ce 1.832 bce 0.122 count 0.149 [84s]
+no_tsm-seed44 epoch  12 val score 0.798 MAE 0.421 ce 1.810 bce 0.118 count 0.136 [91s]
+no_tsm-seed44 epoch  13 val score 0.775 MAE 0.395 ce 1.799 bce 0.112 count 0.116 [97s]
+no_tsm-seed44 epoch  14 val score 0.893 MAE 0.480 ce 1.791 bce 0.108 count 0.117 [104s]
+no_tsm-seed44 epoch  15 val score 0.928 MAE 0.454 ce 1.776 bce 0.109 count 0.113 [110s]
+no_tsm-seed44 epoch  16 val score 1.277 MAE 0.743 ce 1.771 bce 0.100 count 0.106 [117s]
+no_tsm-seed44 epoch  17 val score 0.900 MAE 0.467 ce 1.781 bce 0.096 count 0.098 [123s]
+no_tsm-seed44 epoch  18 val score 0.564 MAE 0.230 ce 1.753 bce 0.093 count 0.095 [130s]
+no_tsm-seed44 epoch  19 val score 0.695 MAE 0.362 ce 1.765 bce 0.094 count 0.099 [138s]
+no_tsm-seed44 epoch  20 val score 0.723 MAE 0.355 ce 1.764 bce 0.096 count 0.097 [145s]
+no_tsm-seed44 epoch  21 val score 0.633 MAE 0.322 ce 1.755 bce 0.092 count 0.091 [152s]
+no_tsm-seed44 epoch  22 val score 0.958 MAE 0.520 ce 1.742 bce 0.086 count 0.085 [158s]
+no_tsm-seed44 epoch  23 val score 0.979 MAE 0.513 ce 1.738 bce 0.088 count 0.085 [165s]
+no_tsm-seed44 epoch  24 val score 0.917 MAE 0.500 ce 1.735 bce 0.088 count 0.088 [171s]
+no_tsm-seed44 epoch  25 val score 0.628 MAE 0.303 ce 1.746 bce 0.086 count 0.081 [178s]
+no_tsm-seed44 epoch  26 val score 0.703 MAE 0.362 ce 1.734 bce 0.083 count 0.074 [185s]
+no_tsm-seed44 epoch  27 val score 0.621 MAE 0.309 ce 1.732 bce 0.082 count 0.074 [192s]
+no_tsm-seed44 epoch  28 val score 0.832 MAE 0.414 ce 1.729 bce 0.082 count 0.079 [200s]
+no_tsm-seed44 epoch  29 val score 0.666 MAE 0.322 ce 1.721 bce 0.075 count 0.072 [208s]
+no_tsm-seed44 epoch  30 val score 0.867 MAE 0.467 ce 1.724 bce 0.074 count 0.068 [215s]
+no_tsm-seed44 epoch  31 val score 1.028 MAE 0.566 ce 1.717 bce 0.075 count 0.063 [222s]
+no_tsm-seed44 epoch  32 val score 0.754 MAE 0.388 ce 1.722 bce 0.070 count 0.060 [228s]
+no_tsm-seed44 epoch  33 val score 0.767 MAE 0.414 ce 1.723 bce 0.069 count 0.060 [235s]
+no_tsm-seed44 epoch  34 val score 0.803 MAE 0.434 ce 1.710 bce 0.074 count 0.065 [242s]
+no_tsm-seed44 epoch  35 val score 0.854 MAE 0.461 ce 1.716 bce 0.071 count 0.059 [249s]
+no_tsm-seed44 epoch  36 val score 0.715 MAE 0.362 ce 1.711 bce 0.069 count 0.060 [255s]
+no_tsm-seed44 epoch  37 val score 0.758 MAE 0.388 ce 1.716 bce 0.072 count 0.061 [262s]
+no_tsm-seed44 epoch  38 val score 0.686 MAE 0.342 ce 1.710 bce 0.069 count 0.058 [268s]
+no_tsm-seed44 epoch  39 val score 0.693 MAE 0.349 ce 1.714 bce 0.071 count 0.059 [275s]
+--- no_synth-seed42
+no_synth-seed42 epoch   0 val score 1.306 MAE 0.704 ce 2.708 bce 0.451 count 1.104 [15s]
+no_synth-seed42 epoch   1 val score 1.065 MAE 0.599 ce 2.098 bce 0.270 count 0.494 [29s]
+no_synth-seed42 epoch   2 val score 0.953 MAE 0.480 ce 1.907 bce 0.180 count 0.259 [43s]
+no_synth-seed42 epoch   3 val score 0.488 MAE 0.197 ce 1.826 bce 0.137 count 0.158 [57s]
+no_synth-seed42 epoch   4 val score 0.669 MAE 0.355 ce 1.787 bce 0.115 count 0.110 [70s]
+no_synth-seed42 epoch   5 val score 0.853 MAE 0.507 ce 1.772 bce 0.113 count 0.102 [83s]
+no_synth-seed42 epoch   6 val score 0.707 MAE 0.401 ce 1.758 bce 0.102 count 0.090 [98s]
+no_synth-seed42 epoch   7 val score 0.453 MAE 0.211 ce 1.757 bce 0.098 count 0.080 [111s]
+no_synth-seed42 epoch   8 val score 0.752 MAE 0.414 ce 1.747 bce 0.091 count 0.073 [124s]
+no_synth-seed42 epoch   9 val score 0.521 MAE 0.263 ce 1.752 bce 0.089 count 0.072 [138s]
+no_synth-seed42 epoch  10 val score 0.423 MAE 0.178 ce 1.740 bce 0.085 count 0.066 [151s]
+no_synth-seed42 epoch  11 val score 0.508 MAE 0.243 ce 1.729 bce 0.080 count 0.061 [164s]
+no_synth-seed42 epoch  12 val score 0.440 MAE 0.191 ce 1.721 bce 0.078 count 0.060 [177s]
+no_synth-seed42 epoch  13 val score 0.497 MAE 0.224 ce 1.730 bce 0.080 count 0.061 [190s]
+no_synth-seed42 epoch  14 val score 0.521 MAE 0.263 ce 1.711 bce 0.075 count 0.054 [203s]
+no_synth-seed42 epoch  15 val score 0.428 MAE 0.197 ce 1.715 bce 0.072 count 0.051 [217s]
+no_synth-seed42 epoch  16 val score 0.397 MAE 0.164 ce 1.716 bce 0.074 count 0.055 [230s]
+no_synth-seed42 epoch  17 val score 0.416 MAE 0.197 ce 1.710 bce 0.074 count 0.056 [244s]
+no_synth-seed42 epoch  18 val score 0.543 MAE 0.276 ce 1.712 bce 0.071 count 0.052 [257s]
+no_synth-seed42 epoch  19 val score 0.458 MAE 0.211 ce 1.699 bce 0.068 count 0.046 [270s]
+no_synth-seed42 epoch  20 val score 0.593 MAE 0.336 ce 1.701 bce 0.064 count 0.043 [283s]
+no_synth-seed42 epoch  21 val score 0.450 MAE 0.211 ce 1.698 bce 0.064 count 0.045 [296s]
+no_synth-seed42 epoch  22 val score 0.482 MAE 0.237 ce 1.691 bce 0.066 count 0.045 [309s]
+no_synth-seed42 epoch  23 val score 0.619 MAE 0.336 ce 1.689 bce 0.061 count 0.043 [322s]
+no_synth-seed42 epoch  24 val score 0.438 MAE 0.197 ce 1.696 bce 0.064 count 0.047 [337s]
+no_synth-seed42 epoch  25 val score 0.500 MAE 0.250 ce 1.692 bce 0.060 count 0.041 [351s]
+no_synth-seed42 epoch  26 val score 0.499 MAE 0.250 ce 1.688 bce 0.058 count 0.039 [365s]
+no_synth-seed42 epoch  27 val score 0.470 MAE 0.224 ce 1.689 bce 0.056 count 0.037 [379s]
+no_synth-seed42 epoch  28 val score 0.500 MAE 0.250 ce 1.685 bce 0.058 count 0.040 [393s]
+no_synth-seed42 epoch  29 val score 0.475 MAE 0.237 ce 1.683 bce 0.056 count 0.039 [407s]
+no_synth-seed42 epoch  30 val score 0.557 MAE 0.296 ce 1.677 bce 0.057 count 0.038 [420s]
+no_synth-seed42 epoch  31 val score 0.548 MAE 0.289 ce 1.678 bce 0.057 count 0.039 [432s]
+no_synth-seed42 epoch  32 val score 0.460 MAE 0.224 ce 1.672 bce 0.055 count 0.035 [446s]
+no_synth-seed42 epoch  33 val score 0.464 MAE 0.217 ce 1.680 bce 0.056 count 0.036 [460s]
+no_synth-seed42 epoch  34 val score 0.500 MAE 0.250 ce 1.679 bce 0.053 count 0.034 [473s]
+no_synth-seed42 epoch  35 val score 0.578 MAE 0.309 ce 1.681 bce 0.053 count 0.036 [487s]
+no_synth-seed42 epoch  36 val score 0.567 MAE 0.309 ce 1.678 bce 0.055 count 0.036 [500s]
+no_synth-seed42 epoch  37 val score 0.522 MAE 0.270 ce 1.675 bce 0.055 count 0.037 [513s]
+no_synth-seed42 epoch  38 val score 0.507 MAE 0.257 ce 1.676 bce 0.054 count 0.037 [527s]
+no_synth-seed42 epoch  39 val score 0.506 MAE 0.257 ce 1.673 bce 0.052 count 0.035 [540s]
+--- no_synth-seed43
+no_synth-seed43 epoch   0 val score 1.744 MAE 1.026 ce 2.754 bce 0.432 count 1.073 [14s]
+no_synth-seed43 epoch   1 val score 0.984 MAE 0.559 ce 2.169 bce 0.266 count 0.483 [27s]
+no_synth-seed43 epoch   2 val score 0.796 MAE 0.428 ce 1.952 bce 0.191 count 0.289 [40s]
+no_synth-seed43 epoch   3 val score 0.674 MAE 0.316 ce 1.860 bce 0.152 count 0.195 [52s]
+no_synth-seed43 epoch   4 val score 0.658 MAE 0.349 ce 1.819 bce 0.129 count 0.145 [65s]
+no_synth-seed43 epoch   5 val score 0.716 MAE 0.355 ce 1.792 bce 0.110 count 0.110 [78s]
+no_synth-seed43 epoch   6 val score 0.460 MAE 0.191 ce 1.769 bce 0.105 count 0.096 [91s]
+no_synth-seed43 epoch   7 val score 0.515 MAE 0.250 ce 1.759 bce 0.099 count 0.085 [104s]
+no_synth-seed43 epoch   8 val score 0.814 MAE 0.474 ce 1.759 bce 0.094 count 0.077 [116s]
+no_synth-seed43 epoch   9 val score 0.589 MAE 0.316 ce 1.746 bce 0.091 count 0.070 [129s]
+no_synth-seed43 epoch  10 val score 0.483 MAE 0.237 ce 1.736 bce 0.083 count 0.063 [142s]
+no_synth-seed43 epoch  11 val score 0.374 MAE 0.158 ce 1.727 bce 0.083 count 0.067 [154s]
+no_synth-seed43 epoch  12 val score 0.594 MAE 0.296 ce 1.724 bce 0.082 count 0.060 [167s]
+no_synth-seed43 epoch  13 val score 0.415 MAE 0.197 ce 1.730 bce 0.082 count 0.062 [179s]
+no_synth-seed43 epoch  14 val score 0.409 MAE 0.197 ce 1.709 bce 0.077 count 0.058 [192s]
+no_synth-seed43 epoch  15 val score 0.512 MAE 0.263 ce 1.728 bce 0.082 count 0.060 [205s]
+no_synth-seed43 epoch  16 val score 0.562 MAE 0.309 ce 1.703 bce 0.077 count 0.051 [218s]
+no_synth-seed43 epoch  17 val score 0.438 MAE 0.197 ce 1.713 bce 0.072 count 0.052 [230s]
+no_synth-seed43 epoch  18 val score 0.373 MAE 0.145 ce 1.708 bce 0.069 count 0.049 [243s]
+no_synth-seed43 epoch  19 val score 0.469 MAE 0.230 ce 1.703 bce 0.072 count 0.054 [256s]
+no_synth-seed43 epoch  20 val score 0.421 MAE 0.197 ce 1.712 bce 0.068 count 0.049 [269s]
+no_synth-seed43 epoch  21 val score 0.444 MAE 0.204 ce 1.694 bce 0.064 count 0.047 [282s]
+no_synth-seed43 epoch  22 val score 0.612 MAE 0.342 ce 1.698 bce 0.065 count 0.045 [295s]
+no_synth-seed43 epoch  23 val score 0.626 MAE 0.349 ce 1.692 bce 0.063 count 0.045 [307s]
+no_synth-seed43 epoch  24 val score 0.449 MAE 0.204 ce 1.695 bce 0.061 count 0.045 [320s]
+no_synth-seed43 epoch  25 val score 0.423 MAE 0.184 ce 1.690 bce 0.060 count 0.043 [333s]
+no_synth-seed43 epoch  26 val score 0.760 MAE 0.428 ce 1.688 bce 0.058 count 0.041 [346s]
+no_synth-seed43 epoch  27 val score 0.444 MAE 0.211 ce 1.689 bce 0.062 count 0.042 [358s]
+no_synth-seed43 epoch  28 val score 0.503 MAE 0.257 ce 1.681 bce 0.061 count 0.041 [371s]
+no_synth-seed43 epoch  29 val score 0.402 MAE 0.171 ce 1.688 bce 0.056 count 0.039 [384s]
+no_synth-seed43 epoch  30 val score 0.434 MAE 0.204 ce 1.669 bce 0.058 count 0.040 [397s]
+no_synth-seed43 epoch  31 val score 0.424 MAE 0.191 ce 1.673 bce 0.058 count 0.039 [410s]
+no_synth-seed43 epoch  32 val score 0.465 MAE 0.217 ce 1.684 bce 0.054 count 0.036 [422s]
+no_synth-seed43 epoch  33 val score 0.555 MAE 0.289 ce 1.685 bce 0.055 count 0.036 [435s]
+no_synth-seed43 epoch  34 val score 0.447 MAE 0.204 ce 1.670 bce 0.056 count 0.037 [448s]
+no_synth-seed43 epoch  35 val score 0.469 MAE 0.224 ce 1.678 bce 0.054 count 0.036 [461s]
+no_synth-seed43 epoch  36 val score 0.478 MAE 0.230 ce 1.687 bce 0.052 count 0.034 [473s]
+no_synth-seed43 epoch  37 val score 0.518 MAE 0.263 ce 1.680 bce 0.054 count 0.039 [486s]
+no_synth-seed43 epoch  38 val score 0.503 MAE 0.250 ce 1.677 bce 0.051 count 0.034 [499s]
+no_synth-seed43 epoch  39 val score 0.510 MAE 0.257 ce 1.680 bce 0.055 count 0.035 [512s]
+--- no_synth-seed44
+no_synth-seed44 epoch   0 val score 2.624 MAE 1.612 ce 2.813 bce 0.458 count 1.125 [13s]
+no_synth-seed44 epoch   1 val score 1.476 MAE 0.816 ce 2.388 bce 0.338 count 0.629 [26s]
+no_synth-seed44 epoch   2 val score 1.586 MAE 0.888 ce 2.193 bce 0.290 count 0.483 [39s]
+no_synth-seed44 epoch   3 val score 1.292 MAE 0.684 ce 2.054 bce 0.231 count 0.355 [52s]
+no_synth-seed44 epoch   4 val score 0.827 MAE 0.441 ce 1.970 bce 0.199 count 0.289 [64s]
+no_synth-seed44 epoch   5 val score 0.824 MAE 0.428 ce 1.911 bce 0.172 count 0.231 [77s]
+no_synth-seed44 epoch   6 val score 0.774 MAE 0.441 ce 1.896 bce 0.163 count 0.209 [90s]
+no_synth-seed44 epoch   7 val score 0.842 MAE 0.474 ce 1.876 bce 0.151 count 0.192 [103s]
+no_synth-seed44 epoch   8 val score 0.747 MAE 0.375 ce 1.853 bce 0.148 count 0.182 [116s]
+no_synth-seed44 epoch   9 val score 1.093 MAE 0.651 ce 1.852 bce 0.137 count 0.173 [129s]
+no_synth-seed44 epoch  10 val score 1.138 MAE 0.658 ce 1.831 bce 0.125 count 0.145 [142s]
+no_synth-seed44 epoch  11 val score 0.880 MAE 0.507 ce 1.822 bce 0.126 count 0.150 [154s]
+no_synth-seed44 epoch  12 val score 0.608 MAE 0.283 ce 1.830 bce 0.121 count 0.130 [167s]
+no_synth-seed44 epoch  13 val score 0.570 MAE 0.270 ce 1.792 bce 0.111 count 0.122 [180s]
+no_synth-seed44 epoch  14 val score 0.597 MAE 0.296 ce 1.794 bce 0.109 count 0.124 [193s]
+no_synth-seed44 epoch  15 val score 0.826 MAE 0.447 ce 1.794 bce 0.106 count 0.109 [205s]
+no_synth-seed44 epoch  16 val score 0.533 MAE 0.270 ce 1.766 bce 0.098 count 0.092 [218s]
+no_synth-seed44 epoch  17 val score 0.605 MAE 0.342 ce 1.774 bce 0.096 count 0.093 [231s]
+no_synth-seed44 epoch  18 val score 0.483 MAE 0.250 ce 1.762 bce 0.091 count 0.083 [244s]
+no_synth-seed44 epoch  19 val score 0.570 MAE 0.289 ce 1.748 bce 0.088 count 0.077 [256s]
+no_synth-seed44 epoch  20 val score 0.622 MAE 0.329 ce 1.746 bce 0.086 count 0.074 [269s]
+no_synth-seed44 epoch  21 val score 0.543 MAE 0.289 ce 1.745 bce 0.080 count 0.068 [281s]
+no_synth-seed44 epoch  22 val score 0.553 MAE 0.296 ce 1.733 bce 0.085 count 0.072 [294s]
+no_synth-seed44 epoch  23 val score 0.429 MAE 0.191 ce 1.729 bce 0.080 count 0.064 [306s]
+no_synth-seed44 epoch  24 val score 0.545 MAE 0.276 ce 1.730 bce 0.079 count 0.065 [319s]
+no_synth-seed44 epoch  25 val score 0.525 MAE 0.276 ce 1.719 bce 0.076 count 0.059 [332s]
+no_synth-seed44 epoch  26 val score 0.485 MAE 0.243 ce 1.726 bce 0.078 count 0.063 [345s]
+no_synth-seed44 epoch  27 val score 0.480 MAE 0.230 ce 1.715 bce 0.070 count 0.052 [357s]
+no_synth-seed44 epoch  28 val score 0.503 MAE 0.243 ce 1.707 bce 0.066 count 0.047 [370s]
+no_synth-seed44 epoch  29 val score 0.520 MAE 0.270 ce 1.711 bce 0.069 count 0.053 [383s]
+no_synth-seed44 epoch  30 val score 0.579 MAE 0.316 ce 1.713 bce 0.067 count 0.046 [396s]
+no_synth-seed44 epoch  31 val score 0.480 MAE 0.230 ce 1.718 bce 0.068 count 0.051 [408s]
+no_synth-seed44 epoch  32 val score 0.495 MAE 0.250 ce 1.699 bce 0.065 count 0.047 [421s]
+no_synth-seed44 epoch  33 val score 0.540 MAE 0.283 ce 1.707 bce 0.066 count 0.046 [434s]
+no_synth-seed44 epoch  34 val score 0.556 MAE 0.296 ce 1.700 bce 0.068 count 0.047 [446s]
+no_synth-seed44 epoch  35 val score 0.522 MAE 0.263 ce 1.696 bce 0.064 count 0.046 [459s]
+no_synth-seed44 epoch  36 val score 0.543 MAE 0.283 ce 1.709 bce 0.067 count 0.045 [472s]
+no_synth-seed44 epoch  37 val score 0.552 MAE 0.289 ce 1.707 bce 0.065 count 0.047 [485s]
+no_synth-seed44 epoch  38 val score 0.568 MAE 0.303 ce 1.698 bce 0.067 count 0.049 [497s]
+no_synth-seed44 epoch  39 val score 0.568 MAE 0.303 ce 1.710 bce 0.066 count 0.048 [510s]
+[
+  {
+    "tag": "repnet-seed42",
+    "variant": "repnet",
+    "seed": 42,
+    "best_val_score": 0.44515444672089677,
+    "best_val_mae": 0.1513157894736842,
+    "best_epoch": 8,
+    "train_seconds": 534.8219373226166,
+    "n_params": 585994
+  },
+  {
+    "tag": "repnet-seed43",
+    "variant": "repnet",
+    "seed": 43,
+    "best_val_score": 0.39527384663718723,
+    "best_val_mae": 0.13815789473684212,
+    "best_epoch": 16,
+    "train_seconds": 521.5062458515167,
+    "n_params": 585994
+  },
+  {
+    "tag": "repnet-seed44",
+    "variant": "repnet",
+    "seed": 44,
+    "best_val_score": 0.4904256953978914,
+    "best_val_mae": 0.2236842105263158,
+    "best_epoch": 14,
+    "train_seconds": 523.1892998218536,
+    "n_params": 585994
+  },
+  {
+    "tag": "no_tsm-seed42",
+    "variant": "no_tsm",
+    "seed": 42,
+    "best_val_score": 0.46177032289885106,
+    "best_val_mae": 0.17763157894736842,
+    "best_epoch": 18,
+    "train_seconds": 281.9425458908081,
+    "n_params": 460481
+  },
+  {
+    "tag": "no_tsm-seed43",
+    "variant": "no_tsm",
+    "seed": 43,
+    "best_val_score": 0.6407715610189204,
+    "best_val_mae": 0.3157894736842105,
+    "best_epoch": 15,
+    "train_seconds": 300.4147620201111,
+    "n_params": 460481
+  },
+  {
+    "tag": "no_tsm-seed44",
+    "variant": "no_tsm",
+    "seed": 44,
+    "best_val_score": 0.5636096721254262,
+    "best_val_mae": 0.23026315789473684,
+    "best_epoch": 18,
+    "train_seconds": 274.8331849575043,
+    "n_params": 460481
+  },
+  {
+    "tag": "no_synth-seed42",
+    "variant": "no_synth",
+    "seed": 42,
+    "best_val_score": 0.39708695438223285,
+    "best_val_mae": 0.16447368421052633,
+    "best_epoch": 16,
+    "train_seconds": 540.0447731018066,
+    "n_params": 585994
+  },
+  {
+    "tag": "no_synth-seed43",
+    "variant": "no_synth",
+    "seed": 43,
+    "best_val_score": 0.3725398383595443,
+    "best_val_mae": 0.14473684210526316,
+    "best_epoch": 18,
+    "train_seconds": 511.5865659713745,
+    "n_params": 585994
+  },
+  {
+    "tag": "no_synth-seed44",
+    "variant": "no_synth",
+    "seed": 44,
+    "best_val_score": 0.4291408779778669,
+    "best_val_mae": 0.19078947368421054,
+    "best_epoch": 23,
+    "train_seconds": 509.9995460510254,
+    "n_params": 585994
+  }
+]
