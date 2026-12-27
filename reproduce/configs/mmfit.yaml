@@ -18,8 +18,9 @@ data:
   splits:                       # standard MM-Fit splits, by workout (never by set)
     train: [w01, w02, w03, w04, w06, w07, w08, w16, w17, w18]
     val: [w14, w15, w19]
-    test: [w00, w05, w12, w13, w20]
-    unseen: [w09, w10, w11]     # subjects not seen in the other splits
+    # These two names are the other way round in MM-Fit (EDA.ipynb in github.com/KDMStromback/mm-fit).
+    test: [w00, w05, w12, w13, w20]   # four people who are in neither train nor val; MM-Fit's unseen_test
+    unseen: [w09, w10, w11]           # two people who are also in train and val; MM-Fit's test
   tune_splits: [train, val]
 
 # ---------------------------------------------------------------- Stage 1 v2 (proposed)

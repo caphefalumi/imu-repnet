@@ -2,7 +2,8 @@
 
 Wrist-IMU repetition counter: the deployable ONNX model, its handouts, the trained checkpoint and
 everything needed to reproduce them. Checkpoint `repnet-seed43`, selected on validation only.
-Test-split final-count error (set-gated streaming): MAE 0.091 reps, 99.2 % within ±1.
+Test-split final-count error (set-gated streaming): MAE 0.091 reps, 99.2 % within ±1. The test split is
+four people who are not in the training or validation data.
 
 ## Contents
 
