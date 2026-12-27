@@ -2,6 +2,8 @@
 
 > Selection was made on the tuning workouts only and frozen before this evaluation. Held-out splits: test, unseen. Chosen as the proposed variant on validation: **IMU-RepNet (density sum)**.
 
+> The names of the two held-out splits are the other way round. By MM-Fit's own list of participants, "test" (workouts 00, 05, 12, 13, 20) is four people who are in neither train nor val, and "unseen" (09, 10, 11) is two people who are also in train.
+
 ## How the streams were simulated
 
 - Samples arrive in hops of 0.5 s and a method can only read samples already delivered.

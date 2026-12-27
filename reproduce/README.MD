@@ -322,6 +322,7 @@ MM-Fit (`data/mm-fit/`, layout in `REP_COUNTING.md`) has a **labelled rep count 
 - **Other-hand sets.** Bicep curls in MM-Fit are done with alternating arms, so a watch sees only the reps of its own arm, about half of the labelled count. They are listed in `other_hand_exercises` and reported apart from the overall numbers. A per-set check backs this up: the two wrists' rotation envelopes are anti-correlated in alternating sets (`src/repcount/eval/alternation.py`).
 - **Methods.** B0 constant (median of the tuning sets), B1 naive peaks on |acc|, B2 spectral count, B3 moving-average mean crossings on |acc|, B4 the reference counter of `REP_COUNTING.md` §6 as published; Stage 1 v1 (`configs/default.yaml`), v1 with re-tuned parameters, and v2 (§2, Figure 1, `configs/mmfit.yaml`).
 - **Protocol.** Standard MM-Fit splits by workout. Every tunable method is grid-searched on train + val, using same-hand sets of both watches, and then frozen. Results are reported on test (headline) and on the unseen-subject workouts.
+- **Split names.** The names of the two held-out splits are the other way round here. By MM-Fit's own list of participants, the workouts called test (00, 05, 12, 13, 20) are by four people who are in neither train nor val, and those called unseen (09, 10, 11) are by two people who are also in train. No number changes, but the headline results on test are the cross-person ones.
 
 ```bash
 python scripts/mmfit_benchmark.py --config configs/mmfit.yaml --workers 8
